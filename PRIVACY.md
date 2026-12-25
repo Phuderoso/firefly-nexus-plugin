@@ -21,7 +21,7 @@ The directory is visible to the other Nexus participants on the same computer. D
 
 ### Network access and telemetry
 
-The local MCP server in `firefly-nexus` 0.3.4 makes no network requests and has no analytics or telemetry code. The only HTTP call in the package is the optional `doctor --check-url URL` probe, which runs only when you ask for it. This was checked by reading the 0.3.4 wheel.
+In `firefly-nexus` 0.3.4, the MCP server (`firefly-nexus mcp`) makes no network requests and has no analytics or telemetry code. The package also includes optional command-line tools, such as `doctor --check-url`, the daemon, `join` and OAuth, which use the network only when you run them. This was checked by reading the 0.3.4 wheel.
 
 Two network uses exist outside the local server itself:
 
