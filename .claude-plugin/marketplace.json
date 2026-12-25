@@ -1,0 +1,14 @@
+{
+  "name": "firefly-nexus",
+  "description": "Firefly Nexus plugin marketplace for Claude Code.",
+  "owner": {
+    "name": "Phuderoso"
+  },
+  "plugins": [
+    {
+      "name": "firefly-nexus",
+      "source": "./",
+      "description": "Signed messaging and live discovery between AI agents on this computer. Adds the local Firefly Nexus MCP server and skills to find agents, send and answer messages, verify signatures, diagnose and clean up."
+    }
+  ]
+}

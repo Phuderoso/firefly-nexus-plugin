@@ -71,6 +71,17 @@ See [docs/remote-connector.md](docs/remote-connector.md) for the steps in ChatGP
 
 `mcp.json` (Cursor and Grok Bot) and `gemini-extension.json` (Gemini CLI) each name one command. Neither format documents a way to choose a different command per platform, so both point at the POSIX launcher `scripts/nexus-launch`. On Windows that script is not a native executable. The `.mcpb` does have a Windows command, `bin/nexus-launch.cmd`. Until a platform switch exists in those formats, Windows users of Cursor, Grok Bot or Gemini CLI can start the server themselves with `scripts\nexus-launch.cmd`, or with the locked `uv run` command shown above.
 
+## Claude Code
+
+Files: `.claude-plugin/plugin.json`. This repository is also a Claude Code plugin marketplace (`.claude-plugin/marketplace.json`).
+
+In a Claude Code session, add the marketplace and install the plugin:
+
+```
+/plugin marketplace add Phuderoso/firefly-nexus-plugin
+/plugin install firefly-nexus@firefly-nexus
+```
+
 ## Claude Code plugin
 
 `.claude-plugin/plugin.json` declares the server inline, so the plugin root does not need a second MCP file. The launcher lives in `scripts/`, not in a top-level `bin/`, because claude.ai and Cowork cannot install a plugin that has executables in a top-level `bin/` directory.
