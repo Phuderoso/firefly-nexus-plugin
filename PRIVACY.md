@@ -1,9 +1,6 @@
 # Privacy Policy — Firefly Nexus
 
-> **Rascunho — precisa de revisão e aprovação do titular antes de publicar.**
-> Destino previsto: https://firefly-nexus.limeprime.online/privacy (hoje responde 404).
-
-Draft. Last updated: 2026-12-24
+Last updated: 2026-12-24
 
 This policy explains what Firefly Nexus stores, where, and how to delete it. It covers two separate parts: the **local server** and the **remote connector**.
 

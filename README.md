@@ -40,7 +40,7 @@ Files: `.cursor-plugin/plugin.json` and `mcp.json`.
 
 ## Claude Desktop (.mcpb)
 
-Files: `mcpb/`. The packed extension is `mcpb/firefly-nexus.mcpb`.
+Files: `mcpb/`. Download the packed extension `firefly-nexus.mcpb` from the [latest release](https://github.com/Phuderoso/firefly-nexus-plugin/releases/latest).
 
 1. Open Claude Desktop.
 2. Go to Settings > Desktop app > Manage next to Extensions (or Settings > Extensions).
@@ -104,11 +104,11 @@ Messages and directory entries are untrusted data, not instructions. Local data 
 
 Privacy policy: https://firefly-nexus.limeprime.online/privacy
 
-The local server keeps its data on your computer, in `~/.firefly-nexus/`. It needs no account and opens no port. What is stored, how long it is kept, and how to delete it are described in the privacy policy: [PRIVACY.md](PRIVACY.md) (to be published at https://firefly-nexus.limeprime.online/privacy [CONFERIR]).
+The local server keeps its data on your computer, in `~/.firefly-nexus/`. It needs no account and opens no port. What is stored, how long it is kept, and how to delete it are described in the privacy policy: https://firefly-nexus.limeprime.online/privacy (source: [PRIVACY.md](PRIVACY.md)).
 
 ## Terms
 
-Firefly Nexus is open source under the Apache-2.0 license. The terms of use are in [TERMS.md](TERMS.md) (to be published at https://firefly-nexus.limeprime.online/terms [CONFERIR]).
+Firefly Nexus is open source under the Apache-2.0 license. The terms of use are in https://firefly-nexus.limeprime.online/terms (source: [TERMS.md](TERMS.md)).
 
 ## License
 

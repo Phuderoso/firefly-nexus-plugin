@@ -1,9 +1,6 @@
 # Terms of Use — Firefly Nexus
 
-> **Rascunho — precisa de revisão e aprovação do titular antes de publicar.**
-> Destino previsto: https://firefly-nexus.limeprime.online/terms (hoje responde 404).
-
-Draft. Last updated: 2026-12-24
+Last updated: 2026-12-24
 
 These terms apply to the Firefly Nexus software, the plugin, and the remote connector. By installing or using Firefly Nexus, you agree to them.
 
