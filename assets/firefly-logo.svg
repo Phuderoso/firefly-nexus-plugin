@@ -1,14 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect x="16" y="16" width="480" height="480" rx="96" fill="#101c24"/>
-  <path d="M256 118 L132 360 L380 360 Z" fill="none" stroke="#78c4b0" stroke-width="18" stroke-linejoin="round"/>
-  <ellipse cx="193" cy="244" rx="43" ry="48" fill="#bae8d6"/>
-  <ellipse cx="319" cy="244" rx="43" ry="48" fill="#bae8d6"/>
-  <ellipse cx="256" cy="258" rx="50" ry="82" fill="#ffba30"/>
-  <ellipse cx="256" cy="190" rx="34" ry="34" fill="#ffe484"/>
-  <ellipse cx="256" cy="310" rx="24" ry="24" fill="#fff4aa"/>
-  <g fill="#e8faf4" stroke="#247a6c" stroke-width="14">
-    <circle cx="256" cy="118" r="28"/>
-    <circle cx="132" cy="360" r="28"/>
-    <circle cx="380" cy="360" r="28"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Firefly">
+  <defs>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#d9f56e" stop-opacity=".6"/>
+      <stop offset=".5" stop-color="#c6ee5c" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#c6ee5c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="abd" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#e3f58c"/>
+      <stop offset=".55" stop-color="#d6f270"/>
+      <stop offset="1" stop-color="#c2ea55"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#aab6c9" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#c9d1de" stop-opacity=".92"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#46536b"/>
+      <stop offset="1" stop-color="#2b3649"/>
+    </linearGradient>
+    <clipPath id="abdclip">
+      <path d="M470 470 C520 440 590 470 622 520 C652 568 640 612 604 626 C566 640 520 612 490 570 C466 536 452 496 470 470 Z"/>
+    </clipPath>
+  </defs>
+  <rect x="15" y="13" width="992" height="989" rx="190" fill="#06142e"/>
+
+  <!-- network: three linked nodes -->
+  <g stroke="#a9cf5c" stroke-width="13" stroke-linecap="round">
+    <path d="M505 672 L362 798"/>
+    <path d="M505 672 L648 798"/>
   </g>
+  <g fill="url(#glow)">
+    <circle cx="505" cy="672" r="62"/>
+    <circle cx="362" cy="798" r="62"/>
+    <circle cx="648" cy="798" r="62"/>
+  </g>
+  <g fill="#d2f06a">
+    <circle cx="505" cy="672" r="27"/>
+    <circle cx="362" cy="798" r="27"/>
+    <circle cx="648" cy="798" r="27"/>
+  </g>
+
+  <!-- glow of the abdomen -->
+  <circle cx="560" cy="545" r="170" fill="url(#glow)"/>
+
+  <!-- wings, behind the body -->
+  <path d="M505 372 C540 300 640 214 706 222 C752 228 748 276 704 312 C660 348 590 380 520 392 Z" fill="url(#wing)"/>
+  <path d="M520 392 C590 372 690 372 722 404 C744 428 716 458 668 458 C612 458 556 440 516 418 Z" fill="url(#wing)" opacity=".88"/>
+
+  <!-- legs -->
+  <g fill="none" stroke="#354056" stroke-width="22" stroke-linecap="round">
+    <path d="M414 452 C378 470 362 500 372 528"/>
+    <path d="M446 500 C414 520 402 548 414 574"/>
+  </g>
+
+  <!-- antennae -->
+  <g fill="none" stroke="#46526a" stroke-width="11" stroke-linecap="round">
+    <path d="M392 300 C384 262 370 240 346 226"/>
+    <path d="M424 296 C430 258 444 236 470 222"/>
+  </g>
+  <circle cx="341" cy="222" r="17" fill="#56627a"/>
+  <circle cx="475" cy="218" r="17" fill="#56627a"/>
+
+  <!-- abdomen -->
+  <path d="M470 470 C520 440 590 470 622 520 C652 568 640 612 604 626 C566 640 520 612 490 570 C466 536 452 496 470 470 Z" fill="url(#abd)"/>
+  <g clip-path="url(#abdclip)" fill="none" stroke="#a9c94e" stroke-width="11" opacity=".75">
+    <path d="M440 500 C500 520 560 540 650 520"/>
+    <path d="M450 546 C510 566 570 580 650 556"/>
+  </g>
+
+  <!-- thorax -->
+  <path d="M404 372 C450 350 520 372 548 414 C572 452 552 492 508 502 C462 512 414 486 398 446 C386 416 384 388 404 372 Z" fill="url(#body)"/>
+
+  <!-- head -->
+  <circle cx="404" cy="344" r="66" fill="#3c4860"/>
+  <circle cx="382" cy="334" r="11" fill="#fbf7e4"/>
+  <path d="M366 372 Q380 382 396 374" fill="none" stroke="#6d7a92" stroke-width="6" stroke-linecap="round"/>
 </svg>

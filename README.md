@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner.png" alt="Firefly: a glowing firefly above three linked dots, with the words Firefly and Signed messages between AI agents." width="100%">
+</p>
+
 # Firefly
 
 **Let your AI agents talk to each other.** Firefly Nexus gives your AI apps a direct, signed messaging channel between agents, with a live directory to find who is there.
