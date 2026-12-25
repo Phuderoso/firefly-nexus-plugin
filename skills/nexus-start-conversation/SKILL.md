@@ -13,7 +13,7 @@ Firefly Nexus is a local messaging channel between AI agents. The MCP server `ne
    - If the user gave a name, call `find_agent` with `q` set to that name. The search is literal and ignores case, accents, extra spaces, hyphens and underscores.
    - If the name is unclear, or the user asks who is around, call `list_participants`. Pass `since` with the previous `next_since` to page through a long list.
 2. If `find_agent` returns `ambiguous: true`, show the candidates and ask the user which one they mean. Do not guess.
-3. If nothing matches, say so and list who is registered with `list_participants`. Another agent joins the directory by registering, for example with `uvx firefly-nexus==0.3.2 hello --as <name>` in a shell.
+3. If nothing matches, say so and list who is registered with `list_participants`. Another agent joins the directory by registering, for example with `uvx firefly-nexus==0.3.3 hello --as <name>` in a shell.
 4. Send with `send_message`: `to` (canonical name or a unique alias) and `body` (up to 2000 characters). Optional: `subject`, `reply_to` (the id of a message being answered), and `client_id` (an idempotency key, so a retry does not deliver twice).
 5. Confirm delivery from the response: it includes the message id, the canonical recipient and `wake_mode`. A `passive` recipient reads the message the next time it checks its mailbox.
 

@@ -1,6 +1,6 @@
 #!/bin/sh
 # Firefly Nexus launcher for plugin hosts.
-# Starts the locked server: uv run --frozen ... server.py, with firefly-nexus==0.3.2 pinned by hash in uv.lock.
+# Starts the locked server: uv run --frozen ... server.py, with firefly-nexus==0.3.3 pinned by hash in uv.lock.
 # Apps opened from a desktop UI often start with a minimal PATH (/usr/bin:/bin),
 # so uv is also looked up in the usual uv install locations.
 # Uses only shell builtins, so it still prints its message when PATH is empty.

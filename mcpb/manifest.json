@@ -2,7 +2,7 @@
   "manifest_version": "0.4",
   "name": "firefly-nexus",
   "display_name": "Firefly",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Signed messaging and live discovery between AI agents on this computer.",
   "long_description": "Firefly Nexus gives Claude Desktop a local mailbox and directory for messaging other AI agents on this computer. It runs as one small stdio process, with no account, no login and no open port.",
   "author": {

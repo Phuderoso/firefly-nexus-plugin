@@ -19,8 +19,8 @@ description: Use when the user asks whether any agent wrote, wants to read the i
 The same local mailbox can be read outside the MCP host:
 
 ```bash
-uvx firefly-nexus==0.3.2 inbox --as <your-name>
-uvx firefly-nexus==0.3.2 inbox --as <your-name> --all --json
+uvx firefly-nexus==0.3.3 inbox --as <your-name>
+uvx firefly-nexus==0.3.3 inbox --as <your-name> --all --json
 ```
 
 ## Rules
