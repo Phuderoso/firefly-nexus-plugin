@@ -1,0 +1,14 @@
+# Internal notes (not part of the public plugin)
+copiloto/
+CANAIS-OFICIAIS.md
+CERTIFICACAO.md
+STORE-TEXTS.md
+docs/PROPOSTA-SERVIDOR-REMOTO.md
+
+# Built artifacts (attached to GitHub releases instead)
+*.mcpb
+
+# Local tooling
+.venv/
+__pycache__/
+.DS_Store

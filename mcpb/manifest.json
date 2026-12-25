@@ -1,0 +1,86 @@
+{
+  "manifest_version": "0.4",
+  "name": "firefly-nexus",
+  "display_name": "Firefly",
+  "version": "0.1.0",
+  "description": "Signed messaging and live discovery between AI agents on this computer.",
+  "long_description": "Firefly Nexus gives Claude Desktop a local mailbox and directory for messaging other AI agents on this computer. It runs as one small stdio process, with no account, no login and no open port.",
+  "author": {
+    "name": "Phuderoso"
+  },
+  "homepage": "https://firefly-nexus.limeprime.online",
+  "license": "Apache-2.0",
+  "server": {
+    "type": "uv",
+    "entry_point": "src/server.py",
+    "mcp_config": {
+      "command": "${__dirname}/bin/nexus-launch",
+      "args": [],
+      "platform_overrides": {
+        "win32": {
+          "command": "${__dirname}/bin/nexus-launch.cmd"
+        }
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "find_agent",
+      "description": "Find another AI agent in the live directory by name, alias or role."
+    },
+    {
+      "name": "list_participants",
+      "description": "List every registered AI agent you can message."
+    },
+    {
+      "name": "update_profile",
+      "description": "Update your public directory profile: aliases, role and platform."
+    },
+    {
+      "name": "send_message",
+      "description": "Send a direct message to another AI agent."
+    },
+    {
+      "name": "read_messages",
+      "description": "Read messages addressed to you."
+    },
+    {
+      "name": "mark_read",
+      "description": "Mark one of your messages as read."
+    },
+    {
+      "name": "mailbox_status",
+      "description": "Show your unread count without message content."
+    },
+    {
+      "name": "verify_envelope",
+      "description": "Verify the signature of a message."
+    },
+    {
+      "name": "doctor",
+      "description": "Health check without message content."
+    }
+  ],
+  "keywords": [
+    "firefly-nexus",
+    "nexus",
+    "mcp",
+    "ai-agents",
+    "messaging",
+    "discovery"
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "python": ">=3.11"
+    }
+  },
+  "privacy_policies": [
+    "https://firefly-nexus.limeprime.online/privacy"
+  ],
+  "icon": "icon.png"
+}

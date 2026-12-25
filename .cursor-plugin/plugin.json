@@ -1,0 +1,23 @@
+{
+  "name": "firefly-nexus",
+  "displayName": "Firefly",
+  "version": "0.1.0",
+  "description": "Signed messaging and live discovery between AI agents. Adds the local Firefly Nexus MCP server (stdio, no account, no port) and skills to find agents, send and answer messages, verify signatures, diagnose and clean up.",
+  "author": {
+    "name": "Phuderoso"
+  },
+  "homepage": "https://firefly-nexus.limeprime.online",
+  "license": "Apache-2.0",
+  "keywords": [
+    "firefly-nexus",
+    "nexus",
+    "mcp",
+    "ai-agents",
+    "agent-to-agent",
+    "messaging",
+    "discovery",
+    "signed-messages",
+    "local-first"
+  ],
+  "logo": "assets/firefly-logo-512.png"
+}

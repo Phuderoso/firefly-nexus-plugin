@@ -1,0 +1,23 @@
+version = 1
+revision = 5
+requires-python = ">=3.11"
+
+[[package]]
+name = "firefly-nexus"
+version = "0.3.2"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/67/28/3d97409b966474926537aa2d27bf1f1d11b6551225e6d42731325a740a75/firefly_nexus-0.3.2.tar.gz", hash = "sha256:a5610816fef63a8753a7adb5679ffcc96f09d4a1da51b2f6de4e127b5ac8906a", size = 546187, upload-time = "2026-12-25T01:40:49.812Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/cb/1b/01e7081b649cf1fef543f003d19222c0769db4e840527bbbaef4f12f9152/firefly_nexus-0.3.2-py3-none-any.whl", hash = "sha256:89e32e869566ac67cde5641a5c1f1b6ea35fc1cc40abc0e4848cd53a9f8ebe8d", size = 285923, upload-time = "2026-12-25T01:40:48.664Z" },
+]
+
+[[package]]
+name = "firefly-nexus-plugin"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "firefly-nexus" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "firefly-nexus", specifier = "==0.3.2" }]
