@@ -1,0 +1,16 @@
+THIRD-PARTY NOTICES
+
+Firefly plugin
+
+This repository's own code is licensed under Apache-2.0 (see LICENSE).
+
+Runtime dependency pinned by uv.lock and mcpb/uv.lock:
+
+- firefly-nexus 0.3.3: Apache-2.0
+  Source: https://pypi.org/project/firefly-nexus/0.3.3/
+  PyPI license expression: Apache-2.0.
+  firefly-nexus 0.3.3 declares no runtime dependencies (requires_dist only lists pytest for the dev extra).
+
+The plugin also needs uv and Python on the user's computer to start the local server.
+Those are installed separately by the user and are not distributed in this repository.
+

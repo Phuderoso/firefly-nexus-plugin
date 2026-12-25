@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Parse JSON files
+        run: |
+          set -euo pipefail
+          find . -name '*.json' -not -path './node_modules/*' -print0 | xargs -0 -n1 python3 -m json.tool > /dev/null
+          echo "JSON files parse"
+
+      - name: Check manifest versions match
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          files = [
+              ".claude-plugin/plugin.json",
+              ".cursor-plugin/plugin.json",
+              "gemini-extension.json",
+              "mcpb/manifest.json",
+          ]
+          versions = {f: json.load(open(f))["version"] for f in files}
+          print(versions)
+          if len(set(versions.values())) != 1:
+              raise SystemExit("manifest versions differ")
+          PY
+
+      - name: Validate Claude plugin and marketplace
+        run: |
+          set -euo pipefail
+          npm install -g @anthropic-ai/claude-code
+          claude plugin validate .
+          claude plugin validate .claude-plugin/marketplace.json
+
+      - name: Validate MCPB manifest
+        run: |
+          set -euo pipefail
+          npm install -g @anthropic-ai/mcpb
+          mcpb validate mcpb/manifest.json
