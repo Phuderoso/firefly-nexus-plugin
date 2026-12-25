@@ -5,7 +5,7 @@ Thanks for helping with the Firefly plugin. This repository packages [firefly-ne
 ## Ground rules
 
 1. **No real paths, session ids, tokens, email addresses or message text** in docs, samples, issues or commit messages. Use placeholders such as `sess-example-0001` and `~/.firefly-nexus/`.
-2. **Keep the pinned server version.** Each plugin release pins one reviewed version of `firefly-nexus` in `pyproject.toml` and `uv.lock` (currently `firefly-nexus==0.3.3`). Change the pin only on purpose, in both lock files (`uv.lock` and `mcpb/uv.lock`), and say so in the pull request.
+2. **Keep the pinned server version.** Each plugin release pins one reviewed version of `firefly-nexus` in `pyproject.toml` and `uv.lock` (currently `firefly-nexus==0.3.4`). Change the pin only on purpose, in both lock files (`uv.lock` and `mcpb/uv.lock`), and say so in the pull request.
 3. **Keep the launcher flags.** The launcher runs `uv run --frozen`, so the lock file must match.
 4. **Keep versions in sync.** The version appears in `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `gemini-extension.json` and `mcpb/manifest.json`.
 5. **Do not report security problems in public issues.** See [SECURITY.md](SECURITY.md).

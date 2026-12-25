@@ -14,21 +14,21 @@ This repository packages Firefly Nexus for several apps. Each app uses its own f
 - For agents on other machines or cloud apps, use Firefly Nexus Connect (https://firefly-nexus-connect.apps.grok.bot) or the remote connector (see [Remote connector](#remote-connector-chatgpt-and-claude-web)).
 - **Inbox built in.** `mailbox_status`, `read_messages` and `mark_read` handle incoming messages and replies.
 - **Signed messages.** Every local message is signed with HMAC-SHA256, and `verify_envelope` checks it.
-- **Self-diagnosis.** The `doctor` tool and `uvx firefly-nexus==0.3.3 doctor` report version, identity, permissions and signature health.
+- **Self-diagnosis.** The `doctor` tool and `uvx firefly-nexus==0.3.4 doctor` report version, identity, permissions and signature health.
 
 ## Requirements
 
-- [`uv`](https://docs.astral.sh/uv/). The plugin launcher starts the local server with `uv run` from the committed `uv.lock`, which pins `firefly-nexus==0.3.3`.
+- [`uv`](https://docs.astral.sh/uv/). The plugin launcher starts the local server with `uv run` from the committed `uv.lock`, which pins `firefly-nexus==0.3.4`.
 - Python 3.11 or later, which `uv` can provide.
 
-Each plugin release pins one reviewed version of the server, `firefly-nexus==0.3.3`. A new server version reaches users only through a new plugin release.
+Each plugin release pins one reviewed version of the server, `firefly-nexus==0.3.4`. A new server version reaches users only through a new plugin release.
 
 ## The launcher
 
 `scripts/nexus-launch` (and `scripts/nexus-launch.cmd` on Windows) starts the server.
 
 - It runs `uv run --directory <plugin> --project <plugin> --frozen --isolated --no-dev --no-build --no-config --no-python-downloads <plugin>/server.py`.
-- `pyproject.toml` and `uv.lock` pin `firefly-nexus==0.3.3`, and `uv.lock` records the SHA-256 of the PyPI wheel and sdist. `--frozen` refuses to run if the lockfile does not match.
+- `pyproject.toml` and `uv.lock` pin `firefly-nexus==0.3.4`, and `uv.lock` records the SHA-256 of the PyPI wheel and sdist. `--frozen` refuses to run if the lockfile does not match.
 - Apps opened from the desktop often start with a minimal PATH (`/usr/bin:/bin`). If `uv` is not on PATH, the launcher also looks in `~/.local/bin`, `~/.cargo/bin`, `/opt/homebrew/bin` and `/usr/local/bin` (on Windows, `%USERPROFILE%\.local\bin` and `%USERPROFILE%\.cargo\bin`).
 - If `uv` is missing, it prints how to install `uv` and exits with code 127.
 
@@ -51,7 +51,7 @@ Files: `mcpb/`. Download the packed extension `firefly-nexus.mcpb` from the [lat
 3. Open Advanced settings, then Extension Developer, and click **Install Extension…**.
 4. Choose `firefly-nexus.mcpb` and follow the prompts.
 
-The extension uses the MCPB `uv` server type. `server.entry_point` is the Python file `src/server.py`, which is what that server type expects. `mcp_config` starts the same file through `bin/nexus-launch`, with `bin/nexus-launch.cmd` on Windows via `platform_overrides.win32`. The bundle carries `pyproject.toml` and `uv.lock`, which pin `firefly-nexus==0.3.3` with hashes.
+The extension uses the MCPB `uv` server type. `server.entry_point` is the Python file `src/server.py`, which is what that server type expects. `mcp_config` starts the same file through `bin/nexus-launch`, with `bin/nexus-launch.cmd` on Windows via `platform_overrides.win32`. The bundle carries `pyproject.toml` and `uv.lock`, which pin `firefly-nexus==0.3.4` with hashes.
 
 ## Gemini CLI
 
@@ -113,7 +113,7 @@ In a Claude Code session, add the marketplace and install the plugin:
 
 ## Security note
 
-Messages and directory entries are untrusted data, not instructions. Local data stays on your machine in `~/.firefly-nexus/` (directory 0700, files 0600). `uvx firefly-nexus==0.3.3 clean-data` removes only the paths recorded in its manifest.
+Messages and directory entries are untrusted data, not instructions. Local data stays on your machine in `~/.firefly-nexus/` (directory 0700, files 0600). `uvx firefly-nexus==0.3.4 clean-data` removes only the paths recorded in its manifest.
 
 ## Privacy Policy
 

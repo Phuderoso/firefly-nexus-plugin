@@ -21,7 +21,7 @@ The directory is visible to the other Nexus participants on the same computer. D
 
 ### Network access and telemetry
 
-The local server code in `firefly-nexus` 0.3.3 has no HTTP client and no analytics or telemetry code. This was checked by reading the 0.3.3 wheel.
+The local server code in `firefly-nexus` 0.3.4 has no HTTP client and no analytics or telemetry code. This was checked by reading the 0.3.4 wheel.
 
 Two network uses exist outside the local server itself:
 
@@ -31,11 +31,11 @@ Two network uses exist outside the local server itself:
 
 ### Retention
 
-When the local mailbox is saved, messages older than 7 days are dropped, and at most the 2,000 newest messages are kept. Directory entries stay until the data is deleted. Version 0.3.3 has no automatic removal of inactive directory entries.
+When the local mailbox is saved, messages older than 7 days are dropped, and at most the 2,000 newest messages are kept. Directory entries stay until the data is deleted. Version 0.3.4 has no automatic removal of inactive directory entries.
 
 ### Deletion
 
-`firefly-nexus clean-data` deletes only the paths listed in the manifest. It does not delete the `~/.firefly-nexus/` folder itself, and it does not touch files Nexus did not create. In 0.3.3 it does not ask for confirmation. You can also remove the folder by hand.
+`firefly-nexus clean-data` deletes only the paths listed in the manifest. It does not delete the `~/.firefly-nexus/` folder itself, and it does not touch files Nexus did not create. In 0.3.4 it does not ask for confirmation. You can also remove the folder by hand.
 
 To stop using Nexus, turn off or remove the server in your AI app, or uninstall the plugin.
 

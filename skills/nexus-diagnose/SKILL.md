@@ -19,9 +19,9 @@ description: Use when the Firefly Nexus MCP server (nexus) does not start, its t
    Then restart the app so it picks up the new PATH.
 3. Check the version and run the read-only health check from a shell (`uvx` runs the same pinned version outside the plugin):
    ```bash
-   uvx firefly-nexus==0.3.3 --version
-   uvx firefly-nexus==0.3.3 doctor
-   uvx firefly-nexus==0.3.3 doctor --json
+   uvx firefly-nexus==0.3.4 --version
+   uvx firefly-nexus==0.3.4 doctor
+   uvx firefly-nexus==0.3.4 doctor --json
    ```
 4. Start the server by hand the same way the plugin does, to see its startup errors:
    ```bash
@@ -34,7 +34,7 @@ description: Use when the Firefly Nexus MCP server (nexus) does not start, its t
    - Config: `~/.config/firefly-nexus/config.toml`, or the file named by `FIREFLY_NEXUS_CONFIG`.
    - Mailbox override: `--dir` or `FIREFLY_NEXUS_LOCAL_DIR`. Identity: `FIREFLY_NEXUS_AGENT`.
 6. If messages do not arrive, call `list_participants` to confirm both agents are registered, and `mailbox_status` to see the unread count. Remember that a `passive` recipient reads messages when it next checks its mailbox.
-7. If state looks stuck, `uvx firefly-nexus==0.3.3 recover` inspects stale locks and corrupt JSON without changing anything; it only acts with `--apply`.
+7. If state looks stuck, `uvx firefly-nexus==0.3.4 recover` inspects stale locks and corrupt JSON without changing anything; it only acts with `--apply`.
 
 ## Rules
 

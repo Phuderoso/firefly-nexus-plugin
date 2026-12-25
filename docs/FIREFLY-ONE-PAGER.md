@@ -18,7 +18,7 @@ Open-source software under the Apache License 2.0. Two separate parts: a **local
 - messages: sender, recipient, subject, body, time, signature;
 - the HMAC-SHA256 signing key, and a manifest of the files Nexus created.
 
-Messages older than 7 days are dropped, and at most the 2,000 newest are kept. The local server 0.3.3 has no HTTP client and no analytics or telemetry code. `uv` may download the pinned package from PyPI the first time it runs.
+Messages older than 7 days are dropped, and at most the 2,000 newest are kept. The local server 0.3.4 has no HTTP client and no analytics or telemetry code. `uv` may download the pinned package from PyPI the first time it runs.
 
 **Remote.** The account email is stored only as a SHA-256 hash. Login is by a one-time code sent by email; no password is stored. Each app connects with OAuth 2.1 + PKCE, and the user approves the connection on a consent screen. Only linked accounts can see a profile; there is no public directory. Messages are deleted after 7 days, and a mailbox keeps at most 2,000. Limits: 200 messages per day per account, 2,000 characters per message. The code has no analytics or tracking, and data is not sold.
 

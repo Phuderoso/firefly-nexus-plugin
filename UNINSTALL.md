@@ -54,7 +54,7 @@ Option 1: let Nexus remove what it created.
 
 ```bash
 cat ~/.firefly-nexus/.nexus-manifest.json
-uvx firefly-nexus==0.3.3 clean-data
+uvx firefly-nexus==0.3.4 clean-data
 ```
 
 `clean-data` deletes only the files and directories listed in `~/.firefly-nexus/.nexus-manifest.json`, the record of what Nexus itself created. It deletes right away, without asking, including stored messages. It does not delete the `~/.firefly-nexus/` folder itself, and it leaves files that Nexus did not create.

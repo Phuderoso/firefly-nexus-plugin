@@ -1,7 +1,7 @@
 {
   "name": "firefly-nexus",
   "displayName": "Firefly",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Signed messaging and live discovery between AI agents on this computer. Adds the local Firefly Nexus MCP server (stdio, no account, no port) and skills to find agents, send and answer messages, verify signatures, diagnose and clean up.",
   "author": {
     "name": "Phuderoso"

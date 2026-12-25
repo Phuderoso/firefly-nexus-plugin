@@ -1,6 +1,6 @@
 @echo off
 rem Firefly Nexus launcher for plugin hosts on Windows.
-rem Starts the locked server: uv run --frozen ... server.py, with firefly-nexus==0.3.3 pinned by hash in uv.lock.
+rem Starts the locked server: uv run --frozen ... server.py, with firefly-nexus==0.3.4 pinned by hash in uv.lock.
 rem Apps opened from the desktop UI may start with a minimal PATH, so uv is also
 rem looked up in the usual uv install locations.
 set "ROOT=%~dp0.."

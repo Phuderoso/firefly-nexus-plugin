@@ -1,8 +1,8 @@
 [project]
 name = "firefly-nexus-plugin"
-version = "0.1.1"
+version = "0.1.4"
 description = "Locked environment for the local Firefly Nexus MCP server"
 requires-python = ">=3.11"
 dependencies = [
-    "firefly-nexus==0.3.3",
+    "firefly-nexus==0.3.4",
 ]
