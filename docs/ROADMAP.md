@@ -1,0 +1,34 @@
+# Roadmap
+
+This is a short public roadmap for the Firefly plugin and Firefly Remote. It lists work that has already been discussed for the launch. Nothing here is a promise or a date. An item is done only when a release says so.
+
+Current published plugin release: v0.1.4, which pins `firefly-nexus==0.3.4`.
+
+## Planned
+
+### Local server
+
+- **`clean-data` confirmation and `--dry-run`.** In 0.3.4, `clean-data` deletes the paths in the manifest immediately. It does not ask for confirmation and has no `--dry-run`. The first-run skill says it does not ask for confirmation yet.
+
+### Firefly Remote
+
+- **Abuse protection.** Additional abuse protection for operator routes.
+
+### Testing and repository
+
+- **Windows test.** The Windows launcher `nexus-launch.cmd` has not yet been run on real Windows. A real test matrix for macOS, Linux and Windows is still open, including install and uninstall in each app.
+- **Compatibility matrix.** Publish what was actually tested. Until those results exist, untested combinations stay marked as not yet tested.
+
+## Done
+
+- **Neutral `doctor` wording (firefly-nexus 0.3.4).** The `doctor` output now says "messaging service" and "local stdio connector". Two lines still contain the word "bridge": the module path `firefly_nexus.bridge`, and the plugin list entry `- bridge:`.
+- **Neutral `send_message` description and unknown-recipient error (firefly-nexus 0.3.4).** The MCP unknown-recipient error no longer lists every registered peer. It points to `find_agent` or `list_participants`, and names a close registered name when there is one. The shell `send` error still lists the available peers and aliases.
+- **Plugin v0.1.4** pins `firefly-nexus==0.3.4`.
+- **`RELEASING.md`.** Present in the plugin repository at v0.1.4. It describes how a release is cut and checked, and it has a rollback section.
+- **CI.** The plugin repository at v0.1.4 has `.github/workflows/ci.yml` (JSON files, matching manifest versions, Claude plugin, marketplace and MCPB manifest validation) and `.github/workflows/codeql.yml` (code scanning). It still has no `tests/` directory.
+
+## Feedback
+
+- Bugs and ideas: [GitHub issues](https://github.com/Phuderoso/firefly-nexus-plugin/issues)
+- Questions: nexus@limeprime.online
+- Security problems: do not open a public issue. Email nexus@limeprime.online with the subject `SECURITY: <short title>`.
