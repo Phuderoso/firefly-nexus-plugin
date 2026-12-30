@@ -36,6 +36,44 @@ jobs:
               raise SystemExit("manifest versions differ")
           PY
 
+      - name: Check host launch commands
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          def server(path, key="nexus"):
+              data = json.loads(Path(path).read_text())
+              servers = data.get("mcpServers", data)
+              return servers[key]
+
+          checks = {
+              "mcp.json": ("uv", "${CURSOR_PLUGIN_ROOT}"),
+              ".mcp.json": ("uv", "${CLAUDE_PLUGIN_ROOT}"),
+              ".claude-plugin/plugin.json": ("uv", "${CLAUDE_PLUGIN_ROOT}"),
+              "gemini-extension.json": ("uv", "${extensionPath}"),
+          }
+          for path, (command, root) in checks.items():
+              entry = server(path)
+              if entry.get("command") != command:
+                  raise SystemExit(f"{path}: expected command {command!r}, got {entry.get('command')!r}")
+              args = entry.get("args") or []
+              if "run" not in args or "--frozen" not in args:
+                  raise SystemExit(f"{path}: uv run --frozen args missing: {args}")
+              if not any(root in str(part) for part in args):
+                  raise SystemExit(f"{path}: plugin root {root} missing from args: {args}")
+
+          mcpb = json.loads(Path("mcpb/manifest.json").read_text())
+          unix = mcpb["server"]["mcp_config"]["command"]
+          win = mcpb["server"]["mcp_config"]["platform_overrides"]["win32"]["command"]
+          if not str(unix).endswith("nexus-launch"):
+              raise SystemExit(f"mcpb unix command is {unix!r}")
+          if not str(win).endswith("nexus-launch.cmd"):
+              raise SystemExit(f"mcpb win32 command is {win!r}")
+          print("host launch commands look portable")
+          PY
+
       - name: Validate Claude plugin and marketplace
         run: |
           set -euo pipefail
@@ -48,3 +86,50 @@ jobs:
           set -euo pipefail
           npm install -g @anthropic-ai/mcpb
           mcpb validate mcpb/manifest.json
+
+  launch-smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        run: python -m pip install uv
+
+      - name: Smoke-test uv launch used by plugin hosts
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/mcp_stdio_smoke.py -- uv run --directory . --project . --frozen --isolated --no-dev --no-build --no-config --no-python-downloads server.py
+
+      - name: Smoke-test POSIX launcher
+        if: runner.os != 'Windows'
+        run: python scripts/mcp_stdio_smoke.py -- ./scripts/nexus-launch
+
+      - name: Smoke-test POSIX launcher when uv is outside PATH
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          UV_BIN="$(command -v uv)"
+          FAKE_HOME="$(mktemp -d)"
+          mkdir -p "$FAKE_HOME/.local/bin"
+          ln -s "$UV_BIN" "$FAKE_HOME/.local/bin/uv"
+          PATH="/usr/bin:/bin" HOME="$FAKE_HOME" python scripts/mcp_stdio_smoke.py -- ./scripts/nexus-launch
+
+      - name: Smoke-test Windows plugin launcher
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: python scripts/mcp_stdio_smoke.py -- scripts\nexus-launch.cmd
+
+      - name: Smoke-test Windows MCPB launcher
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: python scripts/mcp_stdio_smoke.py -- mcpb\bin\nexus-launch.cmd
