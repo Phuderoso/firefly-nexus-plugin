@@ -1,6 +1,6 @@
 # Releasing the Firefly plugin
 
-How a plugin version is made and checked. Current release: 0.1.4, built on `firefly-nexus` 0.3.4.
+How a plugin version is made and checked. Current release: 0.1.5, built on `firefly-nexus` 0.4.0.
 
 ## Before the release
 

@@ -4,12 +4,13 @@ All notable changes to the Firefly plugin are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project uses [Semantic Versioning](https://semver.org/).
 
-## 0.1.4 (2026-12-24)
+## 0.1.5 (2026-12-30)
 
-- Pins `firefly-nexus==0.3.4` (neutral `doctor` and `send_message` wording; the unknown-recipient error no longer lists every registered peer).
-- Manifests, launchers, skills and docs updated to 0.3.4.
-
-## [Unreleased]
+- Pins `firefly-nexus==0.4.0` in `pyproject.toml`, `uv.lock`, `mcpb/pyproject.toml` and `mcpb/uv.lock`. Both lock files record the published PyPI hashes.
+- Removes the Windows `fcntl` stand-in. `firefly-nexus` 0.4.0 locks the mailbox on native Windows.
+- The plugin still starts only the local MCP server. It does not configure wake. With no wake configuration, delivery stays `wake_mode=passive` and the MCP server makes no network requests.
+- Manifests, launchers, skills and docs updated to 0.1.5 and 0.4.0.
+- The Windows smoke test still covers `send_message`, `read_messages` and concurrent mailbox writes.
 
 ### Added
 
@@ -21,8 +22,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - `docs/remote-connector.md` now describes the live Firefly Remote URL, sign-in by email, and the `/account` page (commit b03617c).
 - Cursor, Grok Bot, Grok Build, Claude Code and Gemini CLI start the MCP server with `uv` and an `args` array. Those hosts do not document a per-OS command switch, so `uv` must be on the host PATH. Claude Desktop keeps the POSIX launcher on macOS and Linux and `bin/nexus-launch.cmd` on Windows through MCPB `platform_overrides`.
-- On Windows, `server.py` installs a small `fcntl` stand-in before loading `firefly-nexus==0.3.4`, because that release imports POSIX `fcntl` while starting the bridge service. A blocking lock retries until it is held. Remove the stand-in when the pin moves to 0.4.0.
-- The pinned server stays `firefly-nexus==0.3.4` in `pyproject.toml`, `uv.lock`, `mcpb/pyproject.toml` and `mcpb/uv.lock`.
+
+## 0.1.4 (2026-12-24)
+
+- Pins `firefly-nexus==0.3.4` (neutral `doctor` and `send_message` wording; the unknown-recipient error no longer lists every registered peer).
+- Manifests, launchers, skills and docs updated to 0.3.4.
 
 ## [0.1.3] - 2026-12-24
 
@@ -65,7 +69,10 @@ The Claude Desktop extension SHA-256 is `7ee06c83cc21f492d888e46d73a5a39d85d677d
 
 The Claude Desktop extension SHA-256 is `3406cbc4191d7f3fc6bdb8927177be31129cc60b7a2d6319727b1aab5d77a1e7`.
 
-[Unreleased]: https://github.com/Phuderoso/firefly-nexus-plugin/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/Phuderoso/firefly-nexus-plugin/compare/v0.1.5...HEAD
+[0.1.5]: https://github.com/Phuderoso/firefly-nexus-plugin/compare/v0.1.4...v0.1.5
+[0.1.4]: https://github.com/Phuderoso/firefly-nexus-plugin/compare/v0.1.3...v0.1.4
+[0.1.3]: https://github.com/Phuderoso/firefly-nexus-plugin/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/Phuderoso/firefly-nexus-plugin/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/Phuderoso/firefly-nexus-plugin/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Phuderoso/firefly-nexus-plugin/releases/tag/v0.1.0

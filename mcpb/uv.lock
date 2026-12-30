@@ -4,20 +4,20 @@ requires-python = ">=3.11"
 
 [[package]]
 name = "firefly-nexus"
-version = "0.3.4"
+version = "0.4.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/cd/0e/38ed2bb66e35655acdcfc5d6d4c9c218100cebbe7cf42f475a571ab920b0/firefly_nexus-0.3.4.tar.gz", hash = "sha256:668313d07798ef4937c1d3581c59f6ee0d1ff299495b972cdf09246a1f856e71", size = 544367, upload-time = "2026-12-25T04:10:14.46Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a9/73/2daa59489bd438ec477f08b626f35c08d9b8f5b4d01f53ae5807b4614caf/firefly_nexus-0.4.0.tar.gz", hash = "sha256:3b2e91b6c3918d458032f4004d78bd21acee40f88bff4aa95c4d010f5c6b09a3", size = 605574, upload-time = "2026-12-30T17:20:41.031Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/2f/9f/7bdf6a1c456157682e0dc1495fc6295d9a0ee75c6f98abb72c5425621b09/firefly_nexus-0.3.4-py3-none-any.whl", hash = "sha256:9e3dbaea9a8ce2b3f2eb9e614b000a0c6050ece6d89d74ed2e7f49208035be7c", size = 285978, upload-time = "2026-12-25T04:10:13.456Z" },
+    { url = "https://files.pythonhosted.org/packages/c5/cd/705a2515a109f299d05d06beeb9b90dab22ed2160fb1cb7f46237ee5d7c2/firefly_nexus-0.4.0-py3-none-any.whl", hash = "sha256:ccf71176de08ea9d404828b3fae0b52b93a34ba75e6c2dc27362d27fd669738b", size = 337641, upload-time = "2026-12-30T17:20:39.831Z" },
 ]
 
 [[package]]
 name = "firefly-nexus-plugin"
-version = "0.1.4"
+version = "0.1.5"
 source = { virtual = "." }
 dependencies = [
     { name = "firefly-nexus" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "firefly-nexus", specifier = "==0.3.4" }]
+requires-dist = [{ name = "firefly-nexus", specifier = "==0.4.0" }]

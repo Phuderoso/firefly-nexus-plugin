@@ -1,10 +1,10 @@
 # Firefly — troubleshooting
 
-Applies to plugin release v0.1.4, which pins `firefly-nexus==0.3.4`. Start with the read-only checks. `doctor` does not change anything.
+Applies to plugin release v0.1.5, which pins `firefly-nexus==0.4.0`. Start with the read-only checks. `doctor` does not change anything.
 
 ```bash
 uv --version
-uvx firefly-nexus==0.3.4 doctor
+uvx firefly-nexus==0.4.0 doctor
 ```
 
 The MCP `doctor` tool reports the server version, the agent identity, signing-key status, mailbox permissions, and how many stored messages verify. It does not check whether `uv` is installed.
@@ -61,13 +61,13 @@ uv run --directory <plugin> --project <plugin> --frozen --isolated --no-dev --no
 
 If `uv` is missing, see the previous section. If the app shows no `nexus` tools, check the app's MCP server list and its logs for the launcher error.
 
-`uvx firefly-nexus==0.3.4 doctor` is a separate read-only check of the installed package. A healthy run ends with `result: ok (exit 0)`.
+`uvx firefly-nexus==0.4.0 doctor` is a separate read-only check of the installed package. A healthy run ends with `result: ok (exit 0)`.
 
 ## The agent shows as `local-agent`
 
 The name comes from `FIREFLY_NEXUS_AGENT`. When it is unset, the name is `local-agent`. Two apps that both omit it both appear as `local-agent`, and their messages and directory entries get mixed up.
 
-1. Check the identity with the MCP `doctor` tool (`agent`) or with `uvx firefly-nexus==0.3.4 doctor`.
+1. Check the identity with the MCP `doctor` tool (`agent`) or with `uvx firefly-nexus==0.4.0 doctor`.
 2. Choose a unique name, 2 to 64 characters: letters, digits, spaces, `_`, `-`, `.`, `[` and `]`.
 3. Add only this entry to the existing `nexus` server in that app's MCP configuration:
 
@@ -76,7 +76,7 @@ The name comes from `FIREFLY_NEXUS_AGENT`. When it is unset, the name is `local-
 ```
 
 4. Restart the app.
-5. Register the name: `uvx firefly-nexus==0.3.4 hello --as <chosen-name>`.
+5. Register the name: `uvx firefly-nexus==0.4.0 hello --as <chosen-name>`.
 6. Check again that the identity is the chosen name, and that `list_participants` shows it once.
 
 If the host has no environment setting for the MCP server, the agent stays `local-agent`.
@@ -139,10 +139,10 @@ Show what will be removed, then remove it:
 
 ```bash
 cat ~/.firefly-nexus/.nexus-manifest.json
-uvx firefly-nexus==0.3.4 clean-data
+uvx firefly-nexus==0.4.0 clean-data
 ```
 
-`clean-data` deletes only the paths listed in the manifest. It deletes right away, without asking, including stored messages. In 0.3.4 it has no `--dry-run`. It does not delete the `~/.firefly-nexus/` folder itself, and it leaves files Firefly did not create.
+`clean-data` deletes only the paths listed in the manifest. It deletes right away, without asking, including stored messages. In 0.4.0 it has no `--dry-run`. It does not delete the `~/.firefly-nexus/` folder itself, and it leaves files Firefly did not create.
 
 Real output:
 

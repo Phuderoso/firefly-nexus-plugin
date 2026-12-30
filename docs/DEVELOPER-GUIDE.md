@@ -1,6 +1,6 @@
 # Developer guide
 
-For people changing the Firefly plugin repository, [Phuderoso/firefly-nexus-plugin](https://github.com/Phuderoso/firefly-nexus-plugin). This guide describes release **v0.1.4**.
+For people changing the Firefly plugin repository, [Phuderoso/firefly-nexus-plugin](https://github.com/Phuderoso/firefly-nexus-plugin). This guide describes release **v0.1.5**.
 
 The server itself lives in [Phuderoso/firefly-nexus](https://github.com/Phuderoso/firefly-nexus). Firefly Remote lives in [Phuderoso/firefly-remote](https://github.com/Phuderoso/firefly-remote).
 
@@ -11,8 +11,8 @@ The server itself lives in [Phuderoso/firefly-nexus](https://github.com/Phuderos
 | --- | --- |
 | `README.md` | Install steps for each app, launcher notes, Windows note |
 | `PRIVACY.md`, `TERMS.md`, `LICENSE` | Privacy, terms, Apache-2.0 |
-| `pyproject.toml`, `uv.lock` | Pin `firefly-nexus==0.3.4` |
-| `server.py`, `win_compat.py` | Entry point. It calls the `firefly-nexus` CLI with `mcp`. On Windows, `win_compat` supplies the POSIX `fcntl` lock API that 0.3.4 imports at startup |
+| `pyproject.toml`, `uv.lock` | Pin `firefly-nexus==0.4.0` |
+| `server.py` | Entry point. It calls the `firefly-nexus` CLI with `mcp`. `firefly-nexus` 0.4.0 locks the mailbox on Windows |
 | `scripts/nexus-launch` | POSIX helper for a manual start on macOS and Linux |
 | `scripts/nexus-launch.cmd` | Windows helper for a manual start |
 | `scripts/mcp_stdio_smoke.py` | CI smoke test: initialize, tools/list, send/read, concurrent mailbox writes |
@@ -25,7 +25,7 @@ The server itself lives in [Phuderoso/firefly-nexus](https://github.com/Phuderos
 | `docs/remote-connector.md` | ChatGPT and Claude web setup for Firefly Remote |
 | `assets/` | Logo, icons, banner |
 
-The plugin version in the four manifests of v0.1.4 is `0.1.4`.
+The plugin version in the four manifests of v0.1.5 is `0.1.5`.
 
 ## Host launch and lock file
 
@@ -39,7 +39,7 @@ Claude Desktop uses MCPB `platform_overrides`: `bin/nexus-launch` on macOS and L
 
 The bundle launcher runs `<plugin>/src/server.py` instead.
 
-`pyproject.toml` requires `firefly-nexus==0.3.4`. `uv.lock` records that version and the SHA-256 of the PyPI wheel and sdist. `--frozen` tells `uv` to use the lock file and not update it. `--no-python-downloads` stops `uv` from downloading a Python interpreter.
+`pyproject.toml` requires `firefly-nexus==0.4.0`. `uv.lock` records that version and the SHA-256 of the PyPI wheel and sdist. `--frozen` tells `uv` to use the lock file and not update it. `--no-python-downloads` stops `uv` from downloading a Python interpreter.
 
 `uv lock --check` fails when `pyproject.toml` and `uv.lock` disagree. On a copy of v0.1.3, changing only the pin in `pyproject.toml` made `uv lock --check` fail, while `uv run --frozen` still started the server from the lock file. Keep both files in sync, and change the pin in both `uv.lock` and `mcpb/uv.lock`.
 
@@ -81,13 +81,13 @@ Tests that do exist are in the other repositories:
 A manual check of the published server:
 
 ```bash
-uvx firefly-nexus==0.3.4 --version
-uvx firefly-nexus==0.3.4 doctor
+uvx firefly-nexus==0.4.0 --version
+uvx firefly-nexus==0.4.0 doctor
 ```
 
 ## Releasing
 
-Follow `RELEASING.md` in the plugin repository. It describes how a release is cut and checked, and it has a rollback section. The release notes on GitHub record the plugin version, the pinned `firefly-nexus` version, and the SHA-256 of `firefly-nexus.mcpb`. For v0.1.4, that SHA-256 is `888c4c2f6cb76aa71e88f3cca0d2ad6efc8db1912ded7c3bef217cf1f87fd60a`.
+Follow `RELEASING.md` in the plugin repository. It describes how a release is cut and checked, and it has a rollback section. The release notes on GitHub record the plugin version, the pinned `firefly-nexus` version, and the SHA-256 of `firefly-nexus.mcpb`. For v0.1.4, that SHA-256 is `888c4c2f6cb76aa71e88f3cca0d2ad6efc8db1912ded7c3bef217cf1f87fd60a`. The v0.1.5 hash is recorded on that release when it is published.
 
 ## Contribution notes
 
