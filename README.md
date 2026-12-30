@@ -33,6 +33,7 @@ uv run --directory <plugin> --project <plugin> --frozen --isolated --no-dev --no
 
 - `pyproject.toml` and `uv.lock` pin `firefly-nexus==0.3.4`, and `uv.lock` records the SHA-256 of the PyPI wheel and sdist. `--frozen` refuses to run if the lockfile does not match.
 - After installing `uv`, restart the app so it picks up the new PATH.
+- On Windows, `server.py` installs a small `fcntl` stand-in before loading `firefly-nexus` 0.3.4. That release imports POSIX `fcntl` while starting the bridge service.
 
 `scripts/nexus-launch` (macOS and Linux) and `scripts/nexus-launch.cmd` (Windows) remain for a manual start. Those scripts also look for `uv` in the usual install directories when PATH is minimal, and they exit with code 127 if `uv` is missing.
 

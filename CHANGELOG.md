@@ -21,6 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - `docs/remote-connector.md` now describes the live Firefly Remote URL, sign-in by email, and the `/account` page (commit b03617c).
 - Cursor, Grok Bot, Grok Build, Claude Code and Gemini CLI now start the MCP server with `uv` and an `args` array, which those hosts document and which runs on Windows, macOS and Linux. The POSIX launcher is no longer the plugin command.
+- On Windows, `server.py` installs a small `fcntl` stand-in before loading `firefly-nexus==0.3.4`, because that release imports POSIX `fcntl` while starting the bridge service.
 - The pinned server stays `firefly-nexus==0.3.4` in `pyproject.toml`, `uv.lock`, `mcpb/pyproject.toml` and `mcpb/uv.lock`.
 
 ## [0.1.3] - 2026-12-24

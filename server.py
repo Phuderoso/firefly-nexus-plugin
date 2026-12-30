@@ -7,6 +7,11 @@ The dependency firefly-nexus==0.3.4 is pinned with hashes in uv.lock.
 
 import sys
 
+if sys.platform == "win32":
+    import win_compat
+
+    win_compat.install()
+
 from firefly_nexus.cli import main
 
 if __name__ == "__main__":

@@ -12,7 +12,7 @@ The server itself lives in [Phuderoso/firefly-nexus](https://github.com/Phuderos
 | `README.md` | Install steps for each app, launcher notes, Windows note |
 | `PRIVACY.md`, `TERMS.md`, `LICENSE` | Privacy, terms, Apache-2.0 |
 | `pyproject.toml`, `uv.lock` | Pin `firefly-nexus==0.3.4` |
-| `server.py` | Entry point. It calls the `firefly-nexus` CLI with `mcp` |
+| `server.py`, `win_compat.py` | Entry point. It calls the `firefly-nexus` CLI with `mcp`. On Windows, `win_compat` supplies the POSIX `fcntl` lock API that 0.3.4 imports at startup |
 | `scripts/nexus-launch` | POSIX helper for a manual start on macOS and Linux |
 | `scripts/nexus-launch.cmd` | Windows helper for a manual start |
 | `scripts/mcp_stdio_smoke.py` | CI smoke test: `initialize` and `tools/list` over stdio |

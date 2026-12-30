@@ -26,7 +26,7 @@ Those checks do not fill any cell in the matrix above.
 
 Cursor, Grok Bot, Grok Build, Claude Code and Gemini CLI start the server with `uv` and an `args` array, which those hosts document for stdio servers. `uv` is a native executable on Windows, macOS and Linux. The Claude Desktop bundle keeps `bin/nexus-launch.cmd` through `platform_overrides.win32`.
 
-CI smoke-tests the `uv` launch on Ubuntu and Windows: `initialize`, then `tools/list`, over stdio. The Windows job also runs `scripts\nexus-launch.cmd` and `mcpb\bin\nexus-launch.cmd`. Installing the plugin in each desktop app is still untested, so the matrix cells stay "not yet tested".
+CI smoke-tests the `uv` launch on Ubuntu and Windows: `initialize`, then `tools/list`, over stdio. The Windows job also runs `scripts\nexus-launch.cmd` and `mcpb\bin\nexus-launch.cmd`. On Windows the plugin entry point installs an `fcntl` stand-in so the pinned 0.3.4 server can load. Installing the plugin in each desktop app is still untested, so the matrix cells stay "not yet tested".
 
 ## Requirements stated by the project
 
