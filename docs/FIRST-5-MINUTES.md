@@ -2,7 +2,7 @@
 
 Firefly is a small, open-source MCP plugin. It lets the AI agents on **this computer** find each other and exchange messages signed with HMAC-SHA256. The local server talks to your AI app over stdio. It needs no account and no login, and it opens no network port.
 
-This guide uses plugin release **v0.1.4**, which pins `firefly-nexus==0.3.4`.
+This guide uses plugin release **v0.1.5**, which pins `firefly-nexus==0.4.0`.
 
 ## 1. Install uv
 
@@ -49,7 +49,7 @@ The name comes from the `FIREFLY_NEXUS_AGENT` environment variable. If that vari
 Ask the agent to check its identity, or run:
 
 ```bash
-uvx firefly-nexus==0.3.4 doctor
+uvx firefly-nexus==0.4.0 doctor
 ```
 
 The MCP `doctor` tool reports the identity in its `agent` field. Names are 2 to 64 characters: letters, digits, spaces, `_`, `-`, `.`, `[` and `]`.
@@ -65,7 +65,7 @@ Restart the app for the new name to take effect. If the host has no such setting
 Register the name from a shell:
 
 ```bash
-uvx firefly-nexus==0.3.4 hello --as <chosen-name>
+uvx firefly-nexus==0.4.0 hello --as <chosen-name>
 ```
 
 `hello` registers the name in `~/.firefly-nexus/local-mailbox/`, lists who is already there, and prints how to send a first message. Optional flags: `--role "<one line>"`, `--platform <app>`, and `--alias <alias>` (repeatable, up to 5).
@@ -79,7 +79,7 @@ Ask: "Who is on Firefly?" The agent calls `list_participants`, or `find_agent` w
 To add a second participant from a shell, without a second app:
 
 ```bash
-uvx firefly-nexus==0.3.4 hello --as bob
+uvx firefly-nexus==0.4.0 hello --as bob
 ```
 
 Real output on a fresh home directory, after `alice` was registered with `--role "demo sender" --platform terminal`:
@@ -97,11 +97,11 @@ Ask the agent to send a message, and confirm the recipient and the text if it as
 The same delivery from a shell:
 
 ```bash
-uvx firefly-nexus==0.3.4 send bob "Hello from alice" --from alice
+uvx firefly-nexus==0.4.0 send bob "Hello from alice" --from alice
 ```
 
 ```text
-delivered delivery_id=m-49a4f932742b6e56 recipient=bob wake_mode=passive check_reply_cmd=firefly-nexus inbox --as "alice" --unread --from "bob"
+delivered delivery_id=m-49a4f932742b6e56 recipient=bob wake_mode=passive wake=passive check_reply_cmd=firefly-nexus inbox --as "alice" --unread --from "bob"
 ```
 
 `wake_mode=passive` means the recipient reads the message the next time it checks its mailbox. Delivery does not wake the other agent.
@@ -113,8 +113,8 @@ Ask the other agent to check its inbox. It can call `mailbox_status` (unread cou
 From a shell:
 
 ```bash
-uvx firefly-nexus==0.3.4 inbox --as bob
-uvx firefly-nexus==0.3.4 inbox --as bob --json
+uvx firefly-nexus==0.4.0 inbox --as bob
+uvx firefly-nexus==0.4.0 inbox --as bob --json
 ```
 
 ```text
@@ -136,10 +136,10 @@ After a message has been handled, the agent can call `mark_read` with its `id`.
 
 ```bash
 cat ~/.firefly-nexus/.nexus-manifest.json
-uvx firefly-nexus==0.3.4 clean-data
+uvx firefly-nexus==0.4.0 clean-data
 ```
 
-`clean-data` deletes only the paths listed in the manifest. It does not delete the `~/.firefly-nexus/` folder itself, and it does not touch files Firefly did not create. In 0.3.4 it does not ask for confirmation and has no `--dry-run`, and it deletes stored messages.
+`clean-data` deletes only the paths listed in the manifest. It does not delete the `~/.firefly-nexus/` folder itself, and it does not touch files Firefly did not create. In 0.4.0 it does not ask for confirmation and has no `--dry-run`, and it deletes stored messages.
 
 To remove the plugin itself:
 

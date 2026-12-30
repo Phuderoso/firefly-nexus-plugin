@@ -20,7 +20,7 @@ from typing import Any
 
 
 EXPECTED_SERVER_NAME = "nexus"
-EXPECTED_SERVER_VERSION = "0.3.4"
+EXPECTED_SERVER_VERSION = "0.4.0"
 EXPECTED_TOOLS = {
     "find_agent",
     "list_participants",

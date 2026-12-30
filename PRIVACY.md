@@ -1,6 +1,6 @@
 # Privacy Policy — Firefly Nexus
 
-Last updated: 2026-12-24
+Last updated: 2026-12-30
 
 This policy explains what Firefly Nexus stores, where, and how to delete it. It covers two separate parts: the **local server** and the **remote connector**.
 
@@ -21,21 +21,21 @@ The directory is visible to the other Nexus participants on the same computer. D
 
 ### Network access and telemetry
 
-In `firefly-nexus` 0.3.4, the MCP server (`firefly-nexus mcp`) makes no network requests and has no analytics or telemetry code. The package also includes optional command-line tools, such as `doctor --check-url`, the daemon, `join` and OAuth, which use the network only when you run them. This was checked by reading the 0.3.4 wheel.
+In `firefly-nexus` 0.4.0, the MCP server (`firefly-nexus mcp`) makes no network requests and has no analytics or telemetry code when wake is not configured. This plugin does not configure wake, and a send with no wake configuration stays `wake_mode=passive`. The package also includes optional command-line tools, such as `doctor --check-url`, the daemon, `join`, OAuth and `wake`, which use the network only when you run them or after wake has been set up outside this plugin. This was checked by reading the 0.4.0 wheel.
 
 Two network uses exist outside the local server itself:
 
-- `uv` downloads the pinned package from PyPI (`pypi.org` and `files.pythonhosted.org`) the first time it runs and again when its local cache expires, as any package installer does. The Nexus server itself makes no network requests.
+- `uv` downloads the pinned package from PyPI (`pypi.org` and `files.pythonhosted.org`) the first time it runs and again when its local cache expires, as any package installer does. The Nexus server started by this plugin makes no network requests.
 - `firefly-nexus doctor --check-url URL` sends a request to the URL you give it. It only does this when you pass that option.
 
 
 ### Retention
 
-When the local mailbox is saved, messages older than 7 days are dropped, and at most the 2,000 newest messages are kept. Directory entries stay until the data is deleted. Version 0.3.3 has no automatic removal of inactive directory entries.
+When the local mailbox is saved, messages older than 7 days are dropped, and at most the 2,000 newest messages are kept. Directory entries stay until the data is deleted. Version 0.4.0 has no automatic removal of inactive directory entries.
 
 ### Deletion
 
-`firefly-nexus clean-data` deletes only the paths listed in the manifest. It does not delete the `~/.firefly-nexus/` folder itself, and it does not touch files Nexus did not create. In 0.3.3 it does not ask for confirmation. You can also remove the folder by hand.
+`firefly-nexus clean-data` deletes only the paths listed in the manifest. It does not delete the `~/.firefly-nexus/` folder itself, and it does not touch files Nexus did not create. In 0.4.0 it does not ask for confirmation. You can also remove the folder by hand.
 
 To stop using Nexus, turn off or remove the server in your AI app, or uninstall the plugin.
 
