@@ -1,7 +1,10 @@
 {
   "mcpServers": {
     "nexus": {
-      "command": "${CLAUDE_PLUGIN_ROOT}/scripts/nexus-launch.cmd"
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/scripts/nexus-launch.js"
+      ]
     }
   }
 }

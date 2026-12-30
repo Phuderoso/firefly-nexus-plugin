@@ -34,21 +34,6 @@ EXPECTED_TOOLS = {
 }
 
 
-def _read_rpc(proc: subprocess.Popen[str], label: str) -> dict[str, Any]:
-    assert proc.stdout is not None
-    line = proc.stdout.readline()
-    if not line:
-        stderr = proc.stderr.read() if proc.stderr is not None else ""
-        raise SystemExit(f"{label}: server closed stdout. stderr:\n{stderr}")
-    try:
-        message = json.loads(line)
-    except json.JSONDecodeError as exc:
-        raise SystemExit(f"{label}: stdout was not JSON: {line!r}") from exc
-    if not isinstance(message, dict):
-        raise SystemExit(f"{label}: expected a JSON object, got {type(message).__name__}")
-    return message
-
-
 def _send(proc: subprocess.Popen[str], payload: dict[str, Any]) -> None:
     assert proc.stdin is not None
     proc.stdin.write(json.dumps(payload) + "\n")
@@ -59,6 +44,25 @@ def _launch_command(command: list[str]) -> list[str]:
     if sys.platform == "win32" and command and command[0].lower().endswith((".cmd", ".bat")):
         return ["cmd.exe", "/d", "/c", *command]
     return command
+
+
+def _read_rpc(proc: subprocess.Popen[str], label: str) -> dict[str, Any]:
+    assert proc.stdout is not None
+    while True:
+        line = proc.stdout.readline()
+        if not line:
+            stderr = proc.stderr.read() if proc.stderr is not None else ""
+            raise SystemExit(f"{label}: server closed stdout. stderr:\n{stderr}")
+        if not line.strip():
+            continue
+        try:
+            message = json.loads(line)
+        except json.JSONDecodeError as exc:
+            stderr = proc.stderr.read() if proc.stderr is not None else ""
+            raise SystemExit(f"{label}: stdout was not JSON: {line!r}\nstderr:\n{stderr}") from exc
+        if not isinstance(message, dict):
+            raise SystemExit(f"{label}: expected a JSON object, got {type(message).__name__}")
+        return message
 
 
 def _start(command: list[str], env: dict[str, str]) -> subprocess.Popen[str]:

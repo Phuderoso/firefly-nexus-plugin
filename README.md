@@ -19,13 +19,14 @@ This repository packages Firefly Nexus for several apps. Each app uses its own f
 ## Requirements
 
 - [`uv`](https://docs.astral.sh/uv/). The plugin launcher finds `uv` on PATH and in the usual install directories, then starts the locked server. `uv.lock` pins `firefly-nexus==0.3.4`.
+- [Node.js](https://nodejs.org/) so the plugin hosts can start `scripts/nexus-launch.js`.
 - Python 3.11 or later, which `uv` can provide.
 
 Each plugin release pins one reviewed version of the server, `firefly-nexus==0.3.4`. A new server version reaches users only through a new plugin release.
 
 ## How the server starts
 
-Cursor, Grok Bot, Grok Build, Claude Code and Gemini CLI start the server through `scripts/nexus-launch.cmd`. That file is a polyglot: macOS and Linux run the shell half, and Windows runs the batch half. The host can execute it by absolute plugin path, which still works when a desktop app starts with a minimal PATH.
+Cursor, Grok Bot, Grok Build, Claude Code and Gemini CLI start the server with `node` and `scripts/nexus-launch.js`. Node is a native executable on Windows, macOS and Linux. The launcher then finds `uv` on PATH and in the usual install directories, which still works when a desktop app starts with a minimal PATH.
 
 The launcher then runs:
 
@@ -43,7 +44,7 @@ uv run --directory <plugin> --project <plugin> --frozen --isolated --no-dev --no
 Files: `.cursor-plugin/plugin.json` and `mcp.json`.
 
 1. Install the plugin from the marketplace, or load this folder as a local plugin.
-2. The plugin starts the `nexus` server through `scripts/nexus-launch.cmd`.
+2. The plugin starts the `nexus` server with `node` and `scripts/nexus-launch.js`.
 3. The skills in `skills/` teach the agent how to find contacts, send and answer messages, verify signatures, diagnose problems and clean up data.
 
 ## Claude Desktop (.mcpb)
@@ -67,7 +68,7 @@ Install from this repository or folder:
 gemini extensions install <repository-url-or-local-path>
 ```
 
-The extension starts the `nexus` server through `scripts/nexus-launch.cmd`. Gemini CLI documents `${extensionPath}` and `${/}` for a portable path. `GEMINI.md` gives Gemini a short guide to the tools. The skills in `skills/` are loaded too.
+The extension starts the `nexus` server with `node` and `scripts/nexus-launch.js`. Gemini CLI documents `node` plus a script path, and `${extensionPath}` / `${/}` for a portable path. `GEMINI.md` gives Gemini a short guide to the tools. The skills in `skills/` are loaded too.
 
 ## Remote connector (ChatGPT and Claude web)
 
@@ -77,7 +78,7 @@ See [docs/remote-connector.md](docs/remote-connector.md) for the steps in ChatGP
 
 ## Windows
 
-Cursor, Grok Bot, Grok Build, Claude Code and Gemini CLI start `scripts/nexus-launch.cmd`. Windows runs the batch half of that file, which finds `uv.exe` and starts the locked server. The Claude Desktop bundle still uses `platform_overrides.win32` and `bin/nexus-launch.cmd`, which is the switch that format documents.
+Cursor, Grok Bot, Grok Build, Claude Code and Gemini CLI start `node` with `scripts/nexus-launch.js`. The launcher finds `uv.exe` and starts the locked server. The Claude Desktop bundle still uses `platform_overrides.win32` and `bin/nexus-launch.cmd`, which is the switch that format documents.
 
 Grok Build's Agents Window reads `mcp.json` and expands `${CURSOR_PLUGIN_ROOT}`. The Grok CLI reads `.mcp.json` and expands `${CLAUDE_PLUGIN_ROOT}` and `${GROK_PLUGIN_ROOT}`. Claude Code reads `.mcp.json` and the inline server in `.claude-plugin/plugin.json`.
 

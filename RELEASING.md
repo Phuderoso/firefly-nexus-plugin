@@ -26,7 +26,7 @@ python3 -m json.tool .mcp.json > /dev/null
 claude plugin validate .
 claude plugin validate .claude-plugin/marketplace.json
 mcpb validate mcpb/manifest.json
-python scripts/mcp_stdio_smoke.py -- ./scripts/nexus-launch.cmd
+python scripts/mcp_stdio_smoke.py -- node scripts/nexus-launch.js
 ```
 
 The same checks run in `.github/workflows/ci.yml`.

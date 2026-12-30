@@ -20,7 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - `docs/remote-connector.md` now describes the live Firefly Remote URL, sign-in by email, and the `/account` page (commit b03617c).
-- Cursor, Grok Bot, Grok Build, Claude Code and Gemini CLI start the MCP server through `scripts/nexus-launch.cmd`. The file is a polyglot launcher: Unix runs the shell half, Windows runs the batch half, and both halves look for `uv` outside PATH.
+- Cursor, Grok Bot, Grok Build, Claude Code and Gemini CLI start the MCP server with `node` and `scripts/nexus-launch.js`. The launcher finds `uv` on PATH and in the usual install directories.
 - On Windows, `server.py` installs a small `fcntl` stand-in before loading `firefly-nexus==0.3.4`, because that release imports POSIX `fcntl` while starting the bridge service. A blocking lock retries until it is held. Remove the stand-in when the pin moves to 0.4.0.
 - The pinned server stays `firefly-nexus==0.3.4` in `pyproject.toml`, `uv.lock`, `mcpb/pyproject.toml` and `mcpb/uv.lock`.
 

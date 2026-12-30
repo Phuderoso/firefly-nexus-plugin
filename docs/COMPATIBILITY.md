@@ -24,7 +24,7 @@ Those checks do not fill any cell in the matrix above.
 
 ## Windows launch
 
-Cursor, Grok Bot, Grok Build, Claude Code and Gemini CLI start `scripts/nexus-launch.cmd`. That polyglot launcher finds `uv` on PATH and in the usual install directories, then runs the locked server. The Claude Desktop bundle keeps `bin/nexus-launch.cmd` through `platform_overrides.win32`.
+Cursor, Grok Bot, Grok Build, Claude Code and Gemini CLI start `node` with `scripts/nexus-launch.js`. That launcher finds `uv` on PATH and in the usual install directories, then runs the locked server. The Claude Desktop bundle keeps `bin/nexus-launch.cmd` through `platform_overrides.win32`.
 
 CI smoke-tests the launcher on Ubuntu and Windows: `initialize`, `tools/list`, `send_message` and `read_messages` in a temporary mailbox, plus concurrent writers. Ubuntu also starts the launcher with `PATH=/usr/bin:/bin` and `uv` only in `~/.local/bin`. The Windows job runs the plugin `.cmd` and the MCPB `.cmd` in separate steps. On Windows the plugin entry point installs an `fcntl` stand-in so the pinned 0.3.4 server can load. Installing the plugin in each desktop app is still untested, so the matrix cells stay "not yet tested".
 

@@ -1,7 +1,10 @@
 {
   "mcpServers": {
     "nexus": {
-      "command": "${CURSOR_PLUGIN_ROOT}/scripts/nexus-launch.cmd"
+      "command": "node",
+      "args": [
+        "${CURSOR_PLUGIN_ROOT}/scripts/nexus-launch.js"
+      ]
     }
   }
 }

@@ -11,7 +11,7 @@ The MCP `doctor` tool reports the server version, the agent identity, signing-ke
 
 ## uv not found
 
-Plugin hosts start `scripts/nexus-launch.cmd`. The launcher looks for `uv` on PATH and in the usual install directories, so an app opened from the macOS Dock can still find `uv` in `~/.local/bin` or `/opt/homebrew/bin`. If `uv` is missing, the launcher prints the message below and exits with code 127.
+Plugin hosts start `node` with `scripts/nexus-launch.js`. The launcher looks for `uv` on PATH and in the usual install directories, so an app opened from the macOS Dock can still find `uv` in `~/.local/bin` or `/opt/homebrew/bin`. If `uv` is missing, the launcher prints the message below and exits with code 127. Node must be available to the app.
 
 If you start a helper script by hand and it cannot find `uv`, it prints this and exits with code 127:
 
@@ -40,7 +40,7 @@ Install `uv`, then restart the app so it picks up the new install. Confirm with 
 Run the same launcher the plugin uses, from a terminal, to see its startup errors:
 
 ```bash
-<plugin-folder>/scripts/nexus-launch.cmd
+node <plugin-folder>/scripts/nexus-launch.js
 ```
 
 On macOS and Linux you can also run `<plugin-folder>/scripts/nexus-launch`. The server waits for JSON-RPC lines on standard input. Stop it with Ctrl+C.

@@ -4,7 +4,10 @@
   "description": "Signed messaging and live discovery between AI agents on this computer, through the local Firefly Nexus MCP server.",
   "mcpServers": {
     "nexus": {
-      "command": "${extensionPath}${/}scripts${/}nexus-launch.cmd",
+      "command": "node",
+      "args": [
+        "${extensionPath}${/}scripts${/}nexus-launch.js"
+      ],
       "cwd": "${extensionPath}"
     }
   },

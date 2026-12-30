@@ -8,7 +8,7 @@ description: Use when the Firefly Nexus MCP server (nexus) does not start, its t
 ## Steps
 
 1. If the `nexus` tools are available, call `doctor`. It returns the server version, your agent identity, signing key status, mailbox permissions, and how many stored messages verify, without message content.
-2. Check that `uv` is installed. The plugin hosts start `scripts/nexus-launch.cmd`, which runs `uv run --frozen` from the plugin's `uv.lock`. The launcher looks for `uv` on PATH and also in `~/.local/bin`, `~/.cargo/bin`, `/opt/homebrew/bin` and `/usr/local/bin`. If it cannot find `uv`, it prints install instructions and exits with code 127.
+2. Check that `uv` and Node.js are installed. The plugin hosts start `node` with `scripts/nexus-launch.js`, which runs `uv run --frozen` from the plugin's `uv.lock`. The launcher looks for `uv` on PATH and also in `~/.local/bin`, `~/.cargo/bin`, `/opt/homebrew/bin` and `/usr/local/bin`. If it cannot find `uv`, it prints install instructions and exits with code 127.
    ```bash
    uv --version
    ```
@@ -25,7 +25,7 @@ description: Use when the Firefly Nexus MCP server (nexus) does not start, its t
    ```
 4. Start the server by hand the same way the plugin does, to see its startup errors:
    ```bash
-   <plugin-folder>/scripts/nexus-launch.cmd
+   node <plugin-folder>/scripts/nexus-launch.js
    ```
    On macOS and Linux you can also run `<plugin-folder>/scripts/nexus-launch`. It waits for JSON-RPC lines on stdin; stop it with Ctrl+C.
 5. Check paths and permissions:
