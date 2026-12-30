@@ -9,9 +9,11 @@ uvx firefly-nexus==0.3.4 doctor
 
 The MCP `doctor` tool reports the server version, the agent identity, signing-key status, mailbox permissions, and how many stored messages verify. It does not check whether `uv` is installed.
 
-## uv not found (launcher exit 127)
+## uv not found
 
-If the launcher cannot find `uv`, it prints this and exits with code 127:
+Plugin hosts start `uv` from PATH. If `uv` is missing, the server does not start. Restart the app after installing `uv`.
+
+If you start a helper script by hand and it cannot find `uv`, it prints this and exits with code 127:
 
 ```text
 Firefly Nexus could not start: "uv" was not found.
@@ -35,13 +37,13 @@ Install `uv`, then restart the app so it picks up the new install. Confirm with 
 
 ## The server won't start
 
-Run the same launcher the plugin uses, from a terminal, to see its startup errors:
+Run the same `uv` command the plugin uses, from a terminal, to see its startup errors:
 
 ```bash
-<plugin-folder>/scripts/nexus-launch
+uv run --directory <plugin-folder> --project <plugin-folder> --frozen --isolated --no-dev --no-build --no-config --no-python-downloads <plugin-folder>/server.py
 ```
 
-On Windows, use `scripts\nexus-launch.cmd`. The launcher waits for JSON-RPC lines on standard input. Stop it with Ctrl+C.
+Or use the helper script: `<plugin-folder>/scripts/nexus-launch` on macOS and Linux, `scripts\nexus-launch.cmd` on Windows. The server waits for JSON-RPC lines on standard input. Stop it with Ctrl+C.
 
 It runs:
 

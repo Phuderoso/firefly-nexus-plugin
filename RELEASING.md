@@ -21,9 +21,12 @@ python3 -m json.tool .claude-plugin/marketplace.json > /dev/null
 python3 -m json.tool .cursor-plugin/marketplace.json > /dev/null
 python3 -m json.tool .grok-plugin/marketplace.json > /dev/null
 python3 -m json.tool gemini-extension.json > /dev/null
+python3 -m json.tool mcp.json > /dev/null
+python3 -m json.tool .mcp.json > /dev/null
 claude plugin validate .
 claude plugin validate .claude-plugin/marketplace.json
 mcpb validate mcpb/manifest.json
+python scripts/mcp_stdio_smoke.py -- uv run --directory . --project . --frozen --isolated --no-dev --no-build --no-config --no-python-downloads server.py
 ```
 
 The same checks run in `.github/workflows/ci.yml`.

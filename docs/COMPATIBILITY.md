@@ -22,14 +22,11 @@ Launch checks on 24/12/2026, on one Linux machine, recorded the following:
 
 Those checks do not fill any cell in the matrix above.
 
-## Known limitation on Windows
+## Windows launch
 
-From the plugin README:
+Cursor, Grok Bot, Grok Build, Claude Code and Gemini CLI start the server with `uv` and an `args` array, which those hosts document for stdio servers. `uv` is a native executable on Windows, macOS and Linux. The Claude Desktop bundle keeps `bin/nexus-launch.cmd` through `platform_overrides.win32`.
 
-- `mcp.json` (Cursor and Grok Bot) and `gemini-extension.json` (Gemini CLI) each name one command, the POSIX launcher `scripts/nexus-launch`. On Windows that script is not a native executable.
-- The Claude Desktop bundle has a Windows command, `bin/nexus-launch.cmd`.
-- Until a platform switch exists in those formats, Windows users of Cursor, Grok Bot or Gemini CLI can start the server themselves with `scripts\nexus-launch.cmd`, or with the locked `uv run` command.
-- The `.cmd` launcher has not yet been run on real Windows.
+CI smoke-tests the `uv` launch on Ubuntu and Windows: `initialize`, then `tools/list`, over stdio. The Windows job also runs `scripts\nexus-launch.cmd` and `mcpb\bin\nexus-launch.cmd`. Installing the plugin in each desktop app is still untested, so the matrix cells stay "not yet tested".
 
 ## Requirements stated by the project
 

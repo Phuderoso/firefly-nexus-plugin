@@ -18,28 +18,30 @@ This repository packages Firefly Nexus for several apps. Each app uses its own f
 
 ## Requirements
 
-- [`uv`](https://docs.astral.sh/uv/). The plugin launcher starts the local server with `uv run` from the committed `uv.lock`, which pins `firefly-nexus==0.3.4`.
+- [`uv`](https://docs.astral.sh/uv/) on the PATH of the app that starts the server. Plugin hosts run `uv` directly with the locked `uv run` arguments below. `uv.lock` pins `firefly-nexus==0.3.4`.
 - Python 3.11 or later, which `uv` can provide.
 
 Each plugin release pins one reviewed version of the server, `firefly-nexus==0.3.4`. A new server version reaches users only through a new plugin release.
 
-## The launcher
+## How the server starts
 
-`scripts/nexus-launch` (and `scripts/nexus-launch.cmd` on Windows) starts the server.
+Cursor, Grok Bot, Grok Build, Claude Code and Gemini CLI each document a stdio server as a `command` plus an `args` array. Those hosts start `uv` directly, which is a native executable on Windows, macOS and Linux:
 
-- It runs `uv run --directory <plugin> --project <plugin> --frozen --isolated --no-dev --no-build --no-config --no-python-downloads <plugin>/server.py`.
+```text
+uv run --directory <plugin> --project <plugin> --frozen --isolated --no-dev --no-build --no-config --no-python-downloads <plugin>/server.py
+```
+
 - `pyproject.toml` and `uv.lock` pin `firefly-nexus==0.3.4`, and `uv.lock` records the SHA-256 of the PyPI wheel and sdist. `--frozen` refuses to run if the lockfile does not match.
-- Apps opened from the desktop often start with a minimal PATH (`/usr/bin:/bin`). If `uv` is not on PATH, the launcher also looks in `~/.local/bin`, `~/.cargo/bin`, `/opt/homebrew/bin` and `/usr/local/bin` (on Windows, `%USERPROFILE%\.local\bin` and `%USERPROFILE%\.cargo\bin`).
-- If `uv` is missing, it prints how to install `uv` and exits with code 127.
+- After installing `uv`, restart the app so it picks up the new PATH.
 
-The launcher is a small shell script. It replaces itself with `uv`, which starts the server.
+`scripts/nexus-launch` (macOS and Linux) and `scripts/nexus-launch.cmd` (Windows) remain for a manual start. Those scripts also look for `uv` in the usual install directories when PATH is minimal, and they exit with code 127 if `uv` is missing.
 
 ## Cursor and Grok Bot
 
 Files: `.cursor-plugin/plugin.json` and `mcp.json`.
 
 1. Install the plugin from the marketplace, or load this folder as a local plugin.
-2. The plugin starts the `nexus` server through `scripts/nexus-launch`.
+2. The plugin starts the `nexus` server with `uv` and the locked arguments in `mcp.json`.
 3. The skills in `skills/` teach the agent how to find contacts, send and answer messages, verify signatures, diagnose problems and clean up data.
 
 ## Claude Desktop (.mcpb)
@@ -63,7 +65,7 @@ Install from this repository or folder:
 gemini extensions install <repository-url-or-local-path>
 ```
 
-The extension starts the `nexus` server through `scripts/nexus-launch`. `GEMINI.md` gives Gemini a short guide to the tools. The skills in `skills/` are loaded too.
+The extension starts the `nexus` server with `uv` and the locked arguments in `gemini-extension.json`. Gemini CLI documents `command` plus `args`, and `${extensionPath}` / `${/}` for a portable path. `GEMINI.md` gives Gemini a short guide to the tools. The skills in `skills/` are loaded too.
 
 ## Remote connector (ChatGPT and Claude web)
 
@@ -71,9 +73,11 @@ For a Nexus server that runs on the internet, add it as a custom connector with 
 
 See [docs/remote-connector.md](docs/remote-connector.md) for the steps in ChatGPT and Claude.
 
-## Windows outside the .mcpb
+## Windows
 
-`mcp.json` (Cursor and Grok Bot) and `gemini-extension.json` (Gemini CLI) each name one command. Neither format documents a way to choose a different command per platform, so both point at the POSIX launcher `scripts/nexus-launch`. On Windows that script is not a native executable. The `.mcpb` does have a Windows command, `bin/nexus-launch.cmd`. Until a platform switch exists in those formats, Windows users of Cursor, Grok Bot or Gemini CLI can start the server themselves with `scripts\nexus-launch.cmd`, or with the locked `uv run` command shown above.
+Cursor, Grok Bot, Grok Build, Claude Code and Gemini CLI start `uv` with the locked arguments in their manifests. `uv` is a native executable on Windows (`uv.exe`). The Claude Desktop bundle still uses `platform_overrides.win32` and `bin/nexus-launch.cmd`, which is the switch that format documents.
+
+Grok Build's Agents Window reads `mcp.json` and expands `${CURSOR_PLUGIN_ROOT}`. The Grok CLI reads `.mcp.json` and expands `${CLAUDE_PLUGIN_ROOT}` and `${GROK_PLUGIN_ROOT}`. Claude Code reads `.mcp.json` and the inline server in `.claude-plugin/plugin.json`.
 
 ## Claude Code
 
@@ -88,7 +92,7 @@ In a Claude Code session, add the marketplace and install the plugin:
 
 ## Claude Code plugin
 
-`.claude-plugin/plugin.json` declares the server inline, so the plugin root does not need a second MCP file. The launcher lives in `scripts/`, not in a top-level `bin/`, because claude.ai and Cowork cannot install a plugin that has executables in a top-level `bin/` directory.
+`.claude-plugin/plugin.json` declares the server inline, and `.mcp.json` repeats the same `uv` launch for hosts that discover that file. Claude Code loads `.mcp.json` first, then the inline map. The helper scripts live in `scripts/`, not in a top-level `bin/`, because claude.ai and Cowork cannot install a plugin that has executables in a top-level `bin/` directory.
 
 ## Skills
 

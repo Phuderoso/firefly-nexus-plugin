@@ -17,10 +17,12 @@ You need [`uv`](https://docs.astral.sh/uv/) and Python 3.11 or later.
 ```bash
 git clone https://github.com/Phuderoso/firefly-nexus-plugin
 cd firefly-nexus-plugin
-./scripts/nexus-launch
+uv run --directory . --project . --frozen --isolated --no-dev --no-build --no-config --no-python-downloads server.py
 ```
 
-The launcher starts the local MCP server over stdio. It waits for JSON-RPC messages on standard input.
+On macOS and Linux you can also run `./scripts/nexus-launch`. On Windows, use `scripts\nexus-launch.cmd`.
+
+The command starts the local MCP server over stdio. It waits for JSON-RPC messages on standard input.
 
 ## Pull requests
 

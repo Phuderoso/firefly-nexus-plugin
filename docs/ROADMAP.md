@@ -16,7 +16,7 @@ Current published plugin release: v0.1.4, which pins `firefly-nexus==0.3.4`.
 
 ### Testing and repository
 
-- **Windows test.** The Windows launcher `nexus-launch.cmd` has not yet been run on real Windows. A real test matrix for macOS, Linux and Windows is still open, including install and uninstall in each app.
+- **Windows test.** CI smoke-tests the stdio launch on a Windows runner. A real test matrix for macOS, Linux and Windows is still open, including install and uninstall in each app.
 - **Compatibility matrix.** Publish what was actually tested. Until those results exist, untested combinations stay marked as not yet tested.
 
 ## Done
@@ -25,7 +25,7 @@ Current published plugin release: v0.1.4, which pins `firefly-nexus==0.3.4`.
 - **Neutral `send_message` description and unknown-recipient error (firefly-nexus 0.3.4).** The MCP unknown-recipient error no longer lists every registered peer. It points to `find_agent` or `list_participants`, and names a close registered name when there is one. The shell `send` error still lists the available peers and aliases.
 - **Plugin v0.1.4** pins `firefly-nexus==0.3.4`.
 - **`RELEASING.md`.** Present in the plugin repository at v0.1.4. It describes how a release is cut and checked, and it has a rollback section.
-- **CI.** The plugin repository at v0.1.4 has `.github/workflows/ci.yml` (JSON files, matching manifest versions, Claude plugin, marketplace and MCPB manifest validation) and `.github/workflows/codeql.yml` (code scanning). It still has no `tests/` directory.
+- **CI.** `.github/workflows/ci.yml` checks JSON files, matching manifest versions, host launch commands, Claude plugin, marketplace and MCPB manifest validation, and a stdio smoke test (`initialize` and `tools/list`) on Ubuntu and Windows. `.github/workflows/codeql.yml` runs code scanning. The repository still has no `tests/` directory.
 
 ## Feedback
 
