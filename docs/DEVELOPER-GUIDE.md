@@ -14,7 +14,6 @@ The server itself lives in [Phuderoso/firefly-nexus](https://github.com/Phuderos
 | `pyproject.toml`, `uv.lock` | Pin `firefly-nexus==0.3.4` |
 | `server.py`, `win_compat.py` | Entry point. It calls the `firefly-nexus` CLI with `mcp`. On Windows, `win_compat` supplies the POSIX `fcntl` lock API that 0.3.4 imports at startup |
 | `scripts/nexus-launch` | POSIX helper for a manual start on macOS and Linux |
-| `scripts/nexus-launch.js` | Cross-platform launcher used by the plugin hosts |
 | `scripts/nexus-launch.cmd` | Windows helper for a manual start |
 | `scripts/mcp_stdio_smoke.py` | CI smoke test: initialize, tools/list, send/read, concurrent mailbox writes |
 | `mcp.json`, `.cursor-plugin/plugin.json` | Cursor and Grok Build Agents Window |
@@ -30,13 +29,13 @@ The plugin version in the four manifests of v0.1.4 is `0.1.4`.
 
 ## Host launch and lock file
 
-Plugin hosts start `node` with `scripts/nexus-launch.js`. The launcher finds `uv` on PATH, then in the usual install directories, and runs:
+Cursor, Grok Build, Claude Code and Gemini CLI start `uv` with `command` plus `args`. Those formats do not document a per-OS command switch, so the locked command is:
 
 ```text
 uv run --directory <plugin> --project <plugin> --frozen --isolated --no-dev --no-build --no-config --no-python-downloads <plugin>/server.py
 ```
 
-`scripts/nexus-launch` is the POSIX helper for a manual start.
+Claude Desktop uses MCPB `platform_overrides`: `bin/nexus-launch` on macOS and Linux, `bin/nexus-launch.cmd` on Windows. `scripts/nexus-launch` and `scripts/nexus-launch.cmd` wrap the same locked command for a manual start.
 
 The bundle launcher runs `<plugin>/src/server.py` instead.
 
@@ -72,7 +71,7 @@ uv lock --check
 
 ## Tests
 
-The CI workflow parses the JSON files, checks that the four manifests report the same version, checks that host manifests start `node` with `scripts/nexus-launch.js`, validates the Claude plugin, the marketplace and the MCPB manifest, and smoke-tests the stdio launch on Ubuntu and Windows (`initialize`, `tools/list`, send/read, concurrent mailbox writes). The repository has no `tests/` directory.
+The CI workflow parses the JSON files, checks that the four manifests report the same version, checks that host manifests start `uv` with the locked arguments, validates the Claude plugin, the marketplace and the MCPB manifest, and smoke-tests the stdio launch on Ubuntu and Windows (`initialize`, `tools/list`, send/read, concurrent mailbox writes). The repository has no `tests/` directory.
 
 Tests that do exist are in the other repositories:
 

@@ -11,7 +11,15 @@ The MCP `doctor` tool reports the server version, the agent identity, signing-ke
 
 ## uv not found
 
-Plugin hosts start `node` with `scripts/nexus-launch.js`. The launcher looks for `uv` on PATH and in the usual install directories, so an app opened from the macOS Dock can still find `uv` in `~/.local/bin` or `/opt/homebrew/bin`. If `uv` is missing, the launcher prints the message below and exits with code 127. Node must be available to the app.
+Cursor, Grok Bot, Grok Build, Claude Code and Gemini CLI start `uv` from the host PATH. If `uv` is missing from that PATH, the server does not start. Restart the app after installing `uv`.
+
+Apps opened from the macOS Dock often start with `PATH=/usr/bin:/bin`, so `uv` in `~/.local/bin` or `/opt/homebrew/bin` is invisible. Put `uv` on a PATH the Dock app can see, then restart the app:
+
+```bash
+sudo ln -sf "$HOME/.local/bin/uv" /usr/local/bin/uv
+```
+
+On Apple Silicon with Homebrew, `/opt/homebrew/bin/uv` is the usual install path. Link that file instead if that is where `uv` lives. You can also start the app from a terminal that already has `uv` on PATH.
 
 If you start a helper script by hand and it cannot find `uv`, it prints this and exits with code 127:
 
@@ -25,7 +33,7 @@ Install uv, then restart the app:
   More options:   https://docs.astral.sh/uv/getting-started/installation/
 ```
 
-Apps opened from the desktop often start with a minimal PATH (`/usr/bin:/bin`). That is why the launcher also looks in those four directories.
+The helper scripts look in those four directories because a desktop app often starts with a minimal PATH (`/usr/bin:/bin`). Cursor, Grok Bot, Claude Code and Gemini CLI start `uv` directly, so those hosts still need `uv` on the app PATH.
 
 On Windows, `nexus-launch.cmd` looks on PATH and in `%USERPROFILE%\.local\bin` and `%USERPROFILE%\.cargo\bin`, and also lists:
 
@@ -40,10 +48,10 @@ Install `uv`, then restart the app so it picks up the new install. Confirm with 
 Run the same launcher the plugin uses, from a terminal, to see its startup errors:
 
 ```bash
-node <plugin-folder>/scripts/nexus-launch.js
+uv run --directory <plugin-folder> --project <plugin-folder> --frozen --isolated --no-dev --no-build --no-config --no-python-downloads <plugin-folder>/server.py
 ```
 
-On macOS and Linux you can also run `<plugin-folder>/scripts/nexus-launch`. The server waits for JSON-RPC lines on standard input. Stop it with Ctrl+C.
+Or use the helper script: `<plugin-folder>/scripts/nexus-launch` on macOS and Linux, `scripts\nexus-launch.cmd` on Windows. The server waits for JSON-RPC lines on standard input. Stop it with Ctrl+C.
 
 It runs:
 

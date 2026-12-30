@@ -14,13 +14,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - Claude Code plugin marketplace (`.claude-plugin/marketplace.json`), so the plugin can be installed with `/plugin marketplace add Phuderoso/firefly-nexus-plugin` and `/plugin install firefly-nexus@firefly-nexus` (commit 0e76ebc).
-- `.mcp.json` for Grok CLI and Claude Code, using the same launcher as the other hosts.
+- `.mcp.json` for Grok CLI and Claude Code, using the same locked `uv` launch as the other hosts.
 - CI smoke test of the stdio launch on Ubuntu and Windows: `initialize`, `tools/list`, `send_message`, `read_messages`, and concurrent mailbox writes.
 
 ### Changed
 
 - `docs/remote-connector.md` now describes the live Firefly Remote URL, sign-in by email, and the `/account` page (commit b03617c).
-- Cursor, Grok Bot, Grok Build, Claude Code and Gemini CLI start the MCP server with `node` and `scripts/nexus-launch.js`. The launcher finds `uv` on PATH and in the usual install directories.
+- Cursor, Grok Bot, Grok Build, Claude Code and Gemini CLI start the MCP server with `uv` and an `args` array. Those hosts do not document a per-OS command switch, so `uv` must be on the host PATH. Claude Desktop keeps the POSIX launcher on macOS and Linux and `bin/nexus-launch.cmd` on Windows through MCPB `platform_overrides`.
 - On Windows, `server.py` installs a small `fcntl` stand-in before loading `firefly-nexus==0.3.4`, because that release imports POSIX `fcntl` while starting the bridge service. A blocking lock retries until it is held. Remove the stand-in when the pin moves to 0.4.0.
 - The pinned server stays `firefly-nexus==0.3.4` in `pyproject.toml`, `uv.lock`, `mcpb/pyproject.toml` and `mcpb/uv.lock`.
 

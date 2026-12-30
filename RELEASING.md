@@ -26,7 +26,7 @@ python3 -m json.tool .mcp.json > /dev/null
 claude plugin validate .
 claude plugin validate .claude-plugin/marketplace.json
 mcpb validate mcpb/manifest.json
-python scripts/mcp_stdio_smoke.py -- node scripts/nexus-launch.js
+python scripts/mcp_stdio_smoke.py -- uv run --directory . --project . --frozen --isolated --no-dev --no-build --no-config --no-python-downloads server.py
 ```
 
 The same checks run in `.github/workflows/ci.yml`.

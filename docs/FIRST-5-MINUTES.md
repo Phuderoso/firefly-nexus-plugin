@@ -28,7 +28,7 @@ If it is missing:
 - **Gemini CLI:** `gemini extensions install https://github.com/Phuderoso/firefly-nexus-plugin`
 - **Cursor and Grok Bot:** listings are in review. Until then, load the plugin folder from the repository.
 
-On Windows, macOS and Linux, Cursor, Grok Bot, Claude Code and Gemini CLI start the server with `node` and `scripts/nexus-launch.js`. The launcher finds `uv` on PATH and in the usual install directories, including when a desktop app starts with a minimal PATH. The Claude Desktop bundle uses `bin/nexus-launch.cmd` on Windows.
+On Windows, macOS and Linux, Cursor, Grok Bot, Claude Code and Gemini CLI start the server with `uv` and the locked arguments in the plugin manifests. `uv` must be on the PATH of the app. Restart the app after installing `uv`. If a Dock-launched Mac app cannot find `uv`, see [troubleshooting](TROUBLESHOOTING.md). The Claude Desktop bundle uses `bin/nexus-launch` on macOS and Linux and `bin/nexus-launch.cmd` on Windows.
 
 ## 3. First use: read what is shared, then agree
 
