@@ -1,21 +1,7 @@
 {
   "mcpServers": {
     "nexus": {
-      "command": "uv",
-      "args": [
-        "run",
-        "--directory",
-        "${CURSOR_PLUGIN_ROOT}",
-        "--project",
-        "${CURSOR_PLUGIN_ROOT}",
-        "--frozen",
-        "--isolated",
-        "--no-dev",
-        "--no-build",
-        "--no-config",
-        "--no-python-downloads",
-        "${CURSOR_PLUGIN_ROOT}/server.py"
-      ]
+      "command": "${CURSOR_PLUGIN_ROOT}/scripts/nexus-launch.cmd"
     }
   }
 }

@@ -49,23 +49,15 @@ jobs:
               return servers[key]
 
           checks = {
-              "mcp.json": ("uv", "${CURSOR_PLUGIN_ROOT}"),
-              ".mcp.json": ("uv", "${CLAUDE_PLUGIN_ROOT}"),
-              ".claude-plugin/plugin.json": ("uv", "${CLAUDE_PLUGIN_ROOT}"),
-              "gemini-extension.json": ("uv", "${extensionPath}"),
+              "mcp.json": "${CURSOR_PLUGIN_ROOT}/scripts/nexus-launch.cmd",
+              ".mcp.json": "${CLAUDE_PLUGIN_ROOT}/scripts/nexus-launch.cmd",
+              ".claude-plugin/plugin.json": "${CLAUDE_PLUGIN_ROOT}/scripts/nexus-launch.cmd",
+              "gemini-extension.json": "${extensionPath}${/}scripts${/}nexus-launch.cmd",
           }
-          for path, (command, root) in checks.items():
+          for path, command in checks.items():
               entry = server(path)
               if entry.get("command") != command:
                   raise SystemExit(f"{path}: expected command {command!r}, got {entry.get('command')!r}")
-              args = entry.get("args") or []
-              if "run" not in args or "--frozen" not in args:
-                  raise SystemExit(f"{path}: uv run --frozen args missing: {args}")
-              if not any(root in str(part) for part in args):
-                  raise SystemExit(f"{path}: plugin root {root} missing from args: {args}")
-              if any(str(part).endswith("nexus-launch") for part in [entry.get("command"), *args]):
-                  raise SystemExit(f"{path}: still points at the POSIX launcher")
-
           mcpb = json.loads(Path("mcpb/manifest.json").read_text())
           win = mcpb["server"]["mcp_config"]["platform_overrides"]["win32"]["command"]
           if not str(win).endswith("nexus-launch.cmd"):
@@ -102,19 +94,34 @@ jobs:
       - name: Install uv
         run: python -m pip install uv
 
-      - name: Smoke-test uv launch used by plugin hosts
+      - name: Smoke-test plugin launcher
         shell: bash
         run: |
           set -euo pipefail
-          python scripts/mcp_stdio_smoke.py -- uv run --directory . --project . --frozen --isolated --no-dev --no-build --no-config --no-python-downloads server.py
+          chmod +x scripts/nexus-launch scripts/nexus-launch.cmd mcpb/bin/nexus-launch mcpb/bin/nexus-launch.cmd
+          python scripts/mcp_stdio_smoke.py -- ./scripts/nexus-launch.cmd
+
+      - name: Smoke-test launcher when uv is outside PATH
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          UV_BIN="$(command -v uv)"
+          FAKE_HOME="$(mktemp -d)"
+          mkdir -p "$FAKE_HOME/.local/bin"
+          ln -s "$UV_BIN" "$FAKE_HOME/.local/bin/uv"
+          PATH="/usr/bin:/bin" HOME="$FAKE_HOME" python scripts/mcp_stdio_smoke.py -- ./scripts/nexus-launch.cmd
 
       - name: Smoke-test POSIX launcher
         if: runner.os != 'Windows'
         run: python scripts/mcp_stdio_smoke.py -- ./scripts/nexus-launch
 
-      - name: Smoke-test Windows launchers
+      - name: Smoke-test Windows plugin launcher
         if: runner.os == 'Windows'
         shell: cmd
-        run: |
-          python scripts/mcp_stdio_smoke.py -- scripts\nexus-launch.cmd
-          python scripts/mcp_stdio_smoke.py -- mcpb\bin\nexus-launch.cmd
+        run: python scripts/mcp_stdio_smoke.py -- scripts\nexus-launch.cmd
+
+      - name: Smoke-test Windows MCPB launcher
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: python scripts/mcp_stdio_smoke.py -- mcpb\bin\nexus-launch.cmd

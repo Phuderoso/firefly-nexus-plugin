@@ -17,21 +17,7 @@
   ],
   "mcpServers": {
     "nexus": {
-      "command": "uv",
-      "args": [
-        "run",
-        "--directory",
-        "${CLAUDE_PLUGIN_ROOT}",
-        "--project",
-        "${CLAUDE_PLUGIN_ROOT}",
-        "--frozen",
-        "--isolated",
-        "--no-dev",
-        "--no-build",
-        "--no-config",
-        "--no-python-downloads",
-        "${CLAUDE_PLUGIN_ROOT}/server.py"
-      ]
+      "command": "${CLAUDE_PLUGIN_ROOT}/scripts/nexus-launch.cmd"
     }
   },
   "icon": "./assets/firefly-logo-512.png"

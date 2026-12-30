@@ -14,14 +14,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - Claude Code plugin marketplace (`.claude-plugin/marketplace.json`), so the plugin can be installed with `/plugin marketplace add Phuderoso/firefly-nexus-plugin` and `/plugin install firefly-nexus@firefly-nexus` (commit 0e76ebc).
-- `.mcp.json` for Grok CLI and Claude Code, using the same locked `uv` launch as the other hosts.
-- CI smoke test of the stdio launch (`initialize` and `tools/list`) on Ubuntu and Windows.
+- `.mcp.json` for Grok CLI and Claude Code, using the same launcher as the other hosts.
+- CI smoke test of the stdio launch on Ubuntu and Windows: `initialize`, `tools/list`, `send_message`, `read_messages`, and concurrent mailbox writes.
 
 ### Changed
 
 - `docs/remote-connector.md` now describes the live Firefly Remote URL, sign-in by email, and the `/account` page (commit b03617c).
-- Cursor, Grok Bot, Grok Build, Claude Code and Gemini CLI now start the MCP server with `uv` and an `args` array, which those hosts document and which runs on Windows, macOS and Linux. The POSIX launcher is no longer the plugin command.
-- On Windows, `server.py` installs a small `fcntl` stand-in before loading `firefly-nexus==0.3.4`, because that release imports POSIX `fcntl` while starting the bridge service.
+- Cursor, Grok Bot, Grok Build, Claude Code and Gemini CLI start the MCP server through `scripts/nexus-launch.cmd`. The file is a polyglot launcher: Unix runs the shell half, Windows runs the batch half, and both halves look for `uv` outside PATH.
+- On Windows, `server.py` installs a small `fcntl` stand-in before loading `firefly-nexus==0.3.4`, because that release imports POSIX `fcntl` while starting the bridge service. A blocking lock retries until it is held. Remove the stand-in when the pin moves to 0.4.0.
 - The pinned server stays `firefly-nexus==0.3.4` in `pyproject.toml`, `uv.lock`, `mcpb/pyproject.toml` and `mcpb/uv.lock`.
 
 ## [0.1.3] - 2026-12-24

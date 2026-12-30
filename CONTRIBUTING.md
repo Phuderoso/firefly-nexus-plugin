@@ -20,7 +20,7 @@ cd firefly-nexus-plugin
 uv run --directory . --project . --frozen --isolated --no-dev --no-build --no-config --no-python-downloads server.py
 ```
 
-On macOS and Linux you can also run `./scripts/nexus-launch`. On Windows, use `scripts\nexus-launch.cmd`.
+You can also run `./scripts/nexus-launch.cmd` on every OS, or `./scripts/nexus-launch` on macOS and Linux.
 
 The command starts the local MCP server over stdio. It waits for JSON-RPC messages on standard input.
 

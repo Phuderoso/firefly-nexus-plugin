@@ -1,3 +1,40 @@
+#!/bin/sh
+goto WINDOWS_BATCH
+# Unix entry: macOS and Linux hosts can execute this file through the shebang.
+# Apps opened from the Dock often start with PATH=/usr/bin:/bin, so uv is also
+# looked up in the usual install directories.
+HERE=${0%/*}
+[ "$HERE" = "$0" ] && HERE=.
+ROOT=$(CDPATH= cd -- "$HERE/.." && pwd)
+
+UV=""
+if command -v uv >/dev/null 2>&1; then
+  UV="uv"
+else
+  for d in "$HOME/.local/bin" "$HOME/.cargo/bin" /opt/homebrew/bin /usr/local/bin; do
+    if [ -n "$d" ] && [ -x "$d/uv" ]; then
+      UV="$d/uv"
+      break
+    fi
+  done
+fi
+
+if [ -n "$UV" ]; then
+  exec "$UV" run --directory "$ROOT" --project "$ROOT" --frozen --isolated --no-dev --no-build --no-config --no-python-downloads "$ROOT/server.py" "$@"
+fi
+
+printf '%s\n' \
+  'Firefly Nexus could not start: "uv" was not found.' \
+  'Looked on PATH and in ~/.local/bin, ~/.cargo/bin, /opt/homebrew/bin and /usr/local/bin.' \
+  'Install uv, then restart the app:' \
+  '  macOS / Linux:  curl -LsSf https://astral.sh/uv/install.sh | sh' \
+  '  Homebrew:       brew install uv' \
+  '  Windows:        powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"' \
+  '  More options:   https://docs.astral.sh/uv/getting-started/installation/' \
+  >&2
+exit 127
+
+:WINDOWS_BATCH
 @echo off
 rem Firefly Nexus launcher for plugin hosts on Windows.
 rem Starts the locked server: uv run --frozen ... server.py, with firefly-nexus==0.3.4 pinned by hash in uv.lock.

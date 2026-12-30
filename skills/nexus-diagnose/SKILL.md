@@ -8,7 +8,7 @@ description: Use when the Firefly Nexus MCP server (nexus) does not start, its t
 ## Steps
 
 1. If the `nexus` tools are available, call `doctor`. It returns the server version, your agent identity, signing key status, mailbox permissions, and how many stored messages verify, without message content.
-2. Check that `uv` is installed. The plugin hosts start the server with `uv run --frozen` from the plugin's `uv.lock`, which pins one reviewed version by hash. `uv` must be on the PATH of the app. The helper scripts (`scripts/nexus-launch`, and `scripts/nexus-launch.cmd` on Windows) also look in `~/.local/bin`, `~/.cargo/bin`, `/opt/homebrew/bin` and `/usr/local/bin`. If a helper script cannot find `uv`, it prints install instructions and exits with code 127.
+2. Check that `uv` is installed. The plugin hosts start `scripts/nexus-launch.cmd`, which runs `uv run --frozen` from the plugin's `uv.lock`. The launcher looks for `uv` on PATH and also in `~/.local/bin`, `~/.cargo/bin`, `/opt/homebrew/bin` and `/usr/local/bin`. If it cannot find `uv`, it prints install instructions and exits with code 127.
    ```bash
    uv --version
    ```
@@ -25,9 +25,9 @@ description: Use when the Firefly Nexus MCP server (nexus) does not start, its t
    ```
 4. Start the server by hand the same way the plugin does, to see its startup errors:
    ```bash
-   uv run --directory <plugin-folder> --project <plugin-folder> --frozen --isolated --no-dev --no-build --no-config --no-python-downloads <plugin-folder>/server.py
+   <plugin-folder>/scripts/nexus-launch.cmd
    ```
-   On macOS and Linux you can also run `<plugin-folder>/scripts/nexus-launch`. On Windows, use `<plugin-folder>\scripts\nexus-launch.cmd`. It waits for JSON-RPC lines on stdin; stop it with Ctrl+C.
+   On macOS and Linux you can also run `<plugin-folder>/scripts/nexus-launch`. It waits for JSON-RPC lines on stdin; stop it with Ctrl+C.
 5. Check paths and permissions:
    - Data: `~/.firefly-nexus/`, with the local mailbox in `~/.firefly-nexus/local-mailbox/` (directory 0700, files 0600).
    - Manifest of the files Nexus created: `~/.firefly-nexus/.nexus-manifest.json`.

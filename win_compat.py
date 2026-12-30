@@ -3,7 +3,11 @@
 The pinned server imports ``fcntl`` while loading the bridge service. Native
 Windows has no ``fcntl``, so the plugin entry point installs this module first.
 Locking uses ``msvcrt``, which is the same fallback ``local_mcp`` already uses
-when ``fcntl`` is missing.
+when ``fcntl`` is missing. A blocking ``flock`` retries until the lock is held;
+``msvcrt.LK_LOCK`` alone gives up after about 10 seconds.
+
+Remove this module when the plugin pin moves to firefly-nexus 0.4.0, which
+ships ``filelock.py``.
 """
 
 from __future__ import annotations
@@ -11,6 +15,7 @@ from __future__ import annotations
 import errno
 import os
 import sys
+import time
 
 LOCK_SH = 1
 LOCK_EX = 2
@@ -50,12 +55,14 @@ def flock(fd: int | object, operation: int) -> None:
         mode = msvcrt.LK_NBLCK if nonblock else msvcrt.LK_LOCK
     else:
         raise OSError(errno.EINVAL, "invalid flock operation")
-    try:
-        msvcrt.locking(handle, mode, 1)
-    except OSError as exc:
-        if nonblock:
-            raise BlockingIOError(errno.EAGAIN, "lock is held") from exc
-        raise
+    while True:
+        try:
+            msvcrt.locking(handle, mode, 1)
+            return
+        except OSError as exc:
+            if nonblock:
+                raise BlockingIOError(errno.EAGAIN, "lock is held") from exc
+            time.sleep(0.05)
 
 
 def install() -> None:
