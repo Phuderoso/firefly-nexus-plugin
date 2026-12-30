@@ -6,7 +6,7 @@
 # Uses only shell builtins, so it still prints its message when PATH is empty.
 
 HERE=${0%/*}
-[ "$HERE" = "$0" ] && HERE=.
+[ "$HERE" = "$0" ] && HERE="."
 ROOT=$(CDPATH= cd -- "$HERE/.." && pwd)
 
 UV=""

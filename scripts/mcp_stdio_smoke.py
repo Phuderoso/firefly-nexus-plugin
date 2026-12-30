@@ -55,9 +55,15 @@ def _send(proc: subprocess.Popen[str], payload: dict[str, Any]) -> None:
     proc.stdin.flush()
 
 
+def _launch_command(command: list[str]) -> list[str]:
+    if sys.platform == "win32" and command and command[0].lower().endswith((".cmd", ".bat")):
+        return ["cmd.exe", "/d", "/c", *command]
+    return command
+
+
 def _start(command: list[str], env: dict[str, str]) -> subprocess.Popen[str]:
     return subprocess.Popen(
-        command,
+        _launch_command(command),
         stdin=subprocess.PIPE,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,

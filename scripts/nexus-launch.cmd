@@ -1,10 +1,10 @@
 #!/bin/sh
-goto WINDOWS_BATCH
+goto :WINDOWS_BATCH
 # Unix entry: macOS and Linux hosts can execute this file through the shebang.
 # Apps opened from the Dock often start with PATH=/usr/bin:/bin, so uv is also
 # looked up in the usual install directories.
 HERE=${0%/*}
-[ "$HERE" = "$0" ] && HERE=.
+[ "$HERE" = "$0" ] && HERE="."
 ROOT=$(CDPATH= cd -- "$HERE/.." && pwd)
 
 UV=""
